@@ -1,0 +1,107 @@
+title: Historic Beaux Arts Mansion
+style: French
+label: Beaux Arts
+setting:
+- In Town
+cover: 01.webp
+note: |
+  The restoration of this historic Beaux Arts style mansion on St. Charles Avenue required major exterior improvements including the addition of a new slate roof, replacement of deteriorated exterior fenestration with new millwork. Exterior stone walls were reassembled from the interior to provide insulation and waterproofing. The interior renovation included a new Kitchen with a colorful Molteni Cooking Island and a stainless steel Banquet Kitchen in the Basement to accommodate large gatherings at home. The former Kitchen was removed and replaced with a cypress paneled Den and Bar with a coffered ceiling. Formal entertaining areas were completely redecorated and furnished to complement a private Art Collection.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Fountains
+  id: 394
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Fountains
+  id: 395
+- file: 03.webp
+  shows: Outdoor Living
+  details:
+  - Porticos
+  id: 396
+- file: 04.webp
+  shows: Detail
+  details:
+  - Doors
+  - Ironwork
+  id: 397
+- file: 05.webp
+  shows: Detail
+  details:
+  - Ironwork
+  id: 398
+- file: 06.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Ironwork
+  id: 399
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  id: 400
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  id: 401
+- file: 09.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Fireplaces and Chimneys
+  id: 402
+- file: 10.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Fireplaces and Chimneys
+  id: 403
+- file: 11.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Fireplaces and Chimneys
+  id: 404
+- file: 12.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Cabinetry and Millwork
+  - Ceilings
+  id: 405
+- file: 13.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 406
+- file: 14.webp
+  shows: Interior
+  room: Bathroom
+  id: 407
+- file: 15.webp
+  shows: Interior
+  room: Bathroom
+  id: 408
+- file: 16.webp
+  shows: Interior
+  room: Kitchen
+  id: 409
+- file: 17.webp
+  shows: Interior
+  room: Kitchen
+  id: 410

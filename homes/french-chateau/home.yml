@@ -1,0 +1,64 @@
+title: French Chateau
+style: French
+label: French Chateau
+setting:
+- On the Water
+cover: 01.webp
+drawing:
+  book_page: 51
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  - Roofs
+  id: 167
+- file: 02.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  - Roofs
+  id: 168
+- file: 03.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Roofs
+  id: 169
+- file: 04.webp
+  shows: Detail
+  details:
+  - Doors
+  - Ironwork
+  id: 170
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 171
+- file: 06.webp
+  shows: Detail
+  details:
+  - Windows
+  id: 172
+- file: 07.webp
+  shows: Detail
+  id: 173
+- file: 08.webp
+  shows: Detail
+  details:
+  - Dormer Windows
+  id: 174
+- file: 09.webp
+  shows: Detail
+  details:
+  - Dormer Windows
+  id: 175
+- file: 10.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 176

@@ -1,0 +1,101 @@
+title: Riverfront Italian Villa
+style: Italian
+label: Italianate Villa
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  Embellished by design elements admired during travels in Italy, the owners of this waterfront home envisioned a classic Italianate design. The broadly overhanging Ludowici tile roof is supported by carved corbels, and the Venetian plaster exterior walls are appointed with a natural limestone Portico trim and balustrade. On the interior, the Library features elegantly paneled walls, a coffered ceiling and chevron patterned floor, each fashioned in walnut and illuminated by a Murano glass chandelier. A round dining table for eight sits graciously on a Persian rug below the delicately molded plaster ceiling. Jerusalem stone floors throughout the entertaining areas create a luxurious backdrop for beautiful furnishings and fixtures. Leather reclining chairs comfortably seat eleven in a Home Theater equipped with electronically operated curtains that darken the room and open the proscenium. For outdoor entertainment, an open Loggia with Fireplace, cooking Pavilion with Bar seating and Boathouse on the river provide endless opportunities for fun and relaxation.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Walls, Fences and Gates
+  - Roofs
+  id: 367
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Roofs
+  id: 368
+- file: 03.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Roofs
+  id: 369
+- file: 04.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Roofs
+  id: 370
+- file: 05.webp
+  shows: Aerial
+  details:
+  - Roofs
+  id: 371
+- file: 06.webp
+  shows: Other Exterior
+  id: 372
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  - Ceilings
+  id: 373
+- file: 08.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  - Ceilings
+  id: 374
+- file: 09.webp
+  shows: Interior
+  room: Kitchen
+  id: 375
+- file: 10.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 376
+- file: 11.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Ironwork
+  id: 377
+- file: 12.webp
+  shows: Interior
+  room: Home Theater
+  id: 378
+- file: 13.webp
+  shows: Interior
+  room: Home Theater
+  id: 379
+- file: 14.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 380
+- file: 15.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 381
+- file: 16.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  - Ceilings
+  id: 382

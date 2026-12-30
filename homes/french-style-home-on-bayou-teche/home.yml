@@ -1,0 +1,103 @@
+title: French-Style Home on Bayou Teche
+style: French
+label: French
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  Situated on a shaded site along the Bayou Teche, this French-style residence stands near Morgan City where an historic plantation home surrounded by majestic oaks was destroyed by fire. The building site resembles a Park covered with huge oak trees spreading above six-foot wide trunks. The removal of a severely damaged oak provided just enough space for the proposed new residence. The design features a two-story Main House with a Great Room spanning its width and facing the Bayou. At one end of the Great Room a staircase leads to Guest Quarters and a Game Room. At the opposite end a seating area surrounds a Fireplace. Separate wings on the ground floor form the Master Suite and Kitchen complex that includes a Keeping Area, indoor-outdoor Grill Room, Wine Room and Garage. Special features of the home include a mirrored Gym above the Master Suite, a Bar alcove adjoining the Great Room and an Elevator.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 35
+- file: 02.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 36
+- file: 03.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 37
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Staircases
+  id: 38
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 39
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 40
+- file: 07.webp
+  shows: Interior
+  room: Dining Room
+  id: 41
+- file: 08.webp
+  shows: Interior
+  room: Dining Room
+  id: 42
+- file: 09.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Cabinetry and Millwork
+  id: 43
+- file: 10.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 44
+- file: 11.webp
+  shows: Interior
+  room: Wine Cellar
+  id: 45
+- file: 12.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Ceilings
+  id: 46
+- file: 13.webp
+  shows: Interior
+  room: Bathroom
+  id: 47
+- file: 14.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 48
+- file: 15.webp
+  shows: Interior
+  room: Bedroom
+  id: 49
+- file: 16.webp
+  shows: Interior
+  room: Bedroom
+  id: 50
+- file: 17.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Fireplaces and Chimneys
+  id: 51
+- file: 18.webp
+  shows: Interior
+  room: Bathroom
+  id: 52

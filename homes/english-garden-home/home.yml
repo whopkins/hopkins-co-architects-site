@@ -1,0 +1,100 @@
+title: English Garden Home
+style: Colonial & English
+label: English
+setting:
+- In Town
+cover: 01.webp
+drawing:
+  from: one of the photos of this home
+note: |
+  Shape and massing were the initial design elements of interest to the owners of this new stucco home on a corner in a tree shaded neighborhood. An L-shaped design configuration resolved any concern that the home might be boxy and inspired the creation of a charming interior courtyard. Both a library adjoining the foyer and the family room at the opposite end of the house overlook the courtyard and swimming pool. An open cabana with a bar and outdoor fireplace creates a focal point in the courtyard. The dining room occupies a prominent position on the façade to the left of the entrance with a triple window bay facing the front lawn. A side entrance for the family opens to a hallway between the kitchen and a study at the left front corner of the house. Four independent bedroom suites on the second floor comfortably accommodate parents, children and guests. A large playroom and exercise room are located in the attic.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  id: 223
+- file: 02.webp
+  shows: Facade
+  id: 224
+- file: 03.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 225
+- file: 04.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  id: 226
+- file: 05.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Fireplaces and Chimneys
+  - Cabinetry and Millwork
+  id: 227
+- file: 06.webp
+  shows: Interior
+  room: Library or Study
+  id: 228
+- file: 07.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 229
+- file: 08.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Cabinetry and Millwork
+  id: 230
+- file: 09.webp
+  shows: Interior
+  room: Kitchen
+  id: 231
+- file: 10.webp
+  shows: Interior
+  room: Kitchen
+  id: 232
+- file: 11.webp
+  shows: Interior
+  room: Kitchen
+  id: 233
+- file: 12.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 234
+- file: 13.webp
+  shows: Interior
+  room: Bathroom
+  id: 235
+- file: 14.webp
+  shows: Interior
+  room: Bathroom
+  id: 236
+- file: 15.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 237
+- file: 16.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  - Fireplaces and Chimneys
+  id: 238
+- file: 17.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 239
+- file: 18.webp
+  shows: Drawing
+  id: 240

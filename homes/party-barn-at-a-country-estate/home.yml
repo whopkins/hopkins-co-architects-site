@@ -1,0 +1,90 @@
+title: Party Barn at a Country Estate
+style: Other
+label: Party Barn
+setting:
+- In the Country
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Roofs
+  id: 294
+- file: 02.webp
+  shows: Other Exterior
+  details:
+  - Fireplaces and Chimneys
+  - Roofs
+  id: 295
+- file: 03.webp
+  shows: Other Exterior
+  details:
+  - Fireplaces and Chimneys
+  id: 296
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Doors
+  id: 297
+- file: 05.webp
+  shows: Interior
+  room: Entry and Hall
+  id: 298
+- file: 06.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 299
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 300
+- file: 08.webp
+  shows: Detail
+  details:
+  - Ceilings
+  id: 301
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 302
+- file: 10.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Staircases
+  id: 303
+- file: 11.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Staircases
+  id: 304
+- file: 12.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 305
+- file: 13.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 306
+- file: 14.webp
+  shows: Other Exterior
+  details:
+  - Roofs
+  - Dormer Windows
+  id: 307
+- file: 15.webp
+  shows: Outdoor Living
+  id: 308

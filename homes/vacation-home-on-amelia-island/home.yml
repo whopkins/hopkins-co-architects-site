@@ -1,0 +1,47 @@
+title: Vacation Home on Amelia Island
+style: West Indies
+label: West Indies
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  Raised high above the flood plain, the main floor entertaining areas at the center of this vacation home at Amelia Island Plantation are flanked by wide front and rear porches. The great room faces the marsh and opens to a long screened porch through a series of French doors with matching sidelights. At one end of the great room, a round table near the kitchen serves as an informal dining area. At the opposite end, a fireplace is surrounded by comfortable seating. A formal dining room with a coved ceiling and antique furnishings opens to the front porch. Matching wings on the main floor include the master bedroom suite on the left side of the house and a corner study, interior staircase and service areas on the right side. An elevator rises from the four-car garage on the ground floor to guest bedrooms in the attic. This home was prominently featured on the Home Tour at Amelia Island Plantation in 2005.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 423
+- file: 02.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Staircases
+  id: 424
+- file: 03.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 425
+- file: 04.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 426
+- file: 05.webp
+  shows: Interior
+  room: Dining Room
+  id: 427
+- file: 06.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 428
+- file: 07.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 429

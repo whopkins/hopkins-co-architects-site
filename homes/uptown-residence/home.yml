@@ -1,0 +1,70 @@
+title: Uptown Residence
+style: Colonial & English
+label: Traditional
+setting:
+- In Town
+cover: 01.webp
+note: |
+  Located in uptown New Orleans one block from Audubon Park, a prerequisite for the design of this new home was the inclusion of a 50 foot lap pool. When the house next door became available for sale, the dream for a pool became a reality. A Foyer opens from the Portico to a staircase descending toward the Great Room with sofa seating by the Fireplace and a window-wall overlooking the lawn and pool. The Main House features matching front and rear gables, separate side wings for the Master Suite and a Kitchen with Casual Dining. Extending from the Kitchen and forming an L-Shaped plan are a Home Office and Garage accessible via a rear alley. The long lap Pool is situated on axis with the Master Suite and beside a manicured lawn aligning with the Loggia and Great Room in the Main House. Second floor Guest Bedrooms present panoramic views of the Pool, Cabana and landscaped grounds.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Walls, Fences and Gates
+  id: 241
+- file: 02.webp
+  shows: Facade
+  details:
+  - Walls, Fences and Gates
+  id: 242
+- file: 03.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  - Windows
+  id: 243
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  id: 244
+- file: 05.webp
+  shows: Interior
+  room: Dining Room
+  id: 245
+- file: 06.webp
+  shows: Interior
+  room: Dining Room
+  id: 246
+- file: 07.webp
+  shows: Interior
+  room: Kitchen
+  id: 247
+- file: 08.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 248
+- file: 09.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 249
+- file: 10.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 250
+- file: 11.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Fountains
+  id: 251

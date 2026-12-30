@@ -1,0 +1,71 @@
+title: Country Estate
+label: Country Lodge
+setting:
+- In the Country
+cover: 03.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Other Exterior
+  id: 309
+- file: 02.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 310
+- file: 03.webp
+  shows: Outdoor Living
+  details:
+  - Fireplaces and Chimneys
+  id: 311
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  - Fireplaces and Chimneys
+  id: 312
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 313
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  - Fireplaces and Chimneys
+  id: 314
+- file: 07.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Ceilings
+  id: 315
+- file: 08.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Cabinetry and Millwork
+  - Ceilings
+  id: 316
+- file: 09.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Ceilings
+  id: 317
+- file: 10.webp
+  shows: Interior
+  room: Wine Cellar
+  id: 318
+- file: 11.webp
+  shows: Interior
+  room: Home Theater
+  id: 319
+- file: 12.webp
+  shows: Other Exterior
+  id: 320

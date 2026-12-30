@@ -1,0 +1,92 @@
+title: Southern Lakefront Home
+style: West Indies
+label: Raised Gulf Coast
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  Prominently situated on the shore of Lake Pontchartrain, the timeless design of this home features five porches providing stunning views of the waterfront and grounds. A central Great Room spans the full width of the front porch and depth of the home. A Dining bay with a wall of windows at the far end of the Great Room overlooks a pool and terrace. Heavy timber trusses vault the vast entertaining area with wide cased openings connecting the Great Room and Dining area to the Kitchen, Sitting and Media Rooms. The Master Bedroom and Guest Suite are situated at opposite ends of the main floor with Children’s rooms upstairs. Each Suite includes windows facing the water and a private Porch. The main floor, resting on gently curved brick arches, is situated high above the ground, reminiscent of homes along the Gulf Coast. Breezes from the lake cool the open ground floor, providing a shaded recreation area and seating by the swimming pool.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Walls, Fences and Gates
+  - Dormer Windows
+  id: 11
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Walls, Fences and Gates
+  - Dormer Windows
+  id: 12
+- file: 03.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Staircases
+  id: 13
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 14
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 15
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 16
+- file: 07.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  - Ceilings
+  id: 17
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 18
+- file: 09.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Fireplaces and Chimneys
+  - Cabinetry and Millwork
+  id: 19
+- file: 10.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 20
+- file: 11.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 21
+- file: 12.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Staircases
+  id: 22
+- file: 13.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Walls, Fences and Gates
+  id: 23

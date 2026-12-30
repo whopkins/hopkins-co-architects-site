@@ -1,0 +1,40 @@
+# After a change to the homes, words or code, this resizes new photos and refreshes the site.
+name: Update the site
+
+on:
+  push:
+    branches: [main]
+    paths: ['homes/**', 'content/**', 'code/**', 'tools/**', 'index.html']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -q -r tools/requirements.txt
+      - name: Check the changes and refresh the site
+        run: python tools/update_site.py
+      - name: Save and publish the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the site after a change"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

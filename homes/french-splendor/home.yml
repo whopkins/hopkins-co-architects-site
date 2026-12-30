@@ -1,0 +1,27 @@
+title: French Manor Home in Old Metairie
+style: French
+label: French Manor
+setting:
+- In Town
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Roofs
+  - Dormer Windows
+  id: 53
+- file: 02.webp
+  shows: Facade
+  details:
+  - Roofs
+  - Dormer Windows
+  id: 54
+- file: 03.webp
+  shows: Facade
+  details:
+  - Doors
+  - Windows
+  id: 55

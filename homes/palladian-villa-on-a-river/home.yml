@@ -1,0 +1,69 @@
+title: Palladian Villa on a River
+style: Italian
+label: Palladian Villa
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  During their travels, the owners of this newly constructed Palladian style villa developed a deep appreciation for the characteristics of Italian architecture. They decided to purchase a riverfront site on a unique peninsula surrounded by the waters of the Bogue Falaya River. Accordingly, the design requirements for this site were similar to the residential structures they had admired in Venice. The ground floor was designed to endure high water. An arched Portico across the facade defines the entrance to a central Foyer. Outdoor living areas below the house include a large screened porch and corresponding open Loggia with matching arches. The main floor is shaped like a Greek cross and is entirely comprised of major living and entertaining areas with expansive panoramic views. At the upper level, the Master Suite has a commanding view of the river. Three children’s bedrooms and a large utility room conveniently comprise the balance of the upper floor.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porticos
+  id: 383
+- file: 02.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 384
+- file: 03.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 385
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Staircases
+  - Fireplaces and Chimneys
+  id: 386
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 387
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 388
+- file: 07.webp
+  shows: Interior
+  room: Dining Room
+  id: 389
+- file: 08.webp
+  shows: Interior
+  room: Dining Room
+  id: 390
+- file: 09.webp
+  shows: Interior
+  room: Kitchen
+  id: 391
+- file: 10.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 392
+- file: 11.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Windows
+  id: 393

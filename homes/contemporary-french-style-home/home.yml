@@ -1,0 +1,45 @@
+title: Contemporary French-Style Home
+style: French
+label: Contemporary French
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 216
+- file: 02.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 217
+- file: 03.webp
+  shows: Detail
+  details:
+  - Doors
+  id: 218
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 219
+- file: 05.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 220
+- file: 06.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 221
+- file: 07.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 222

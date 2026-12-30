@@ -1,0 +1,21 @@
+# Used on the Contact page, at the bottom of every page and for the design file email.
+# The Firm page also mentions an office, in firm-page.yml.
+email: office@hopkinsco.com
+offices:
+- name: Covington, Main Office
+  address:
+  - 106 Park Place, Suite 302
+  - Covington, LA 70433
+  phone: 985.892.5000
+- name: Metairie Office
+  address:
+  - 300 Carrollton Avenue
+  - Metairie, LA 70005
+  phone: 504.838.8700
+follow:
+- name: Instagram
+  link: https://www.instagram.com/thehopkinscompany_architects/
+- name: Facebook
+  link: https://www.facebook.com/thehopkinscompany/
+- name: LinkedIn
+  link: https://www.linkedin.com/in/georgedhopkinsjr

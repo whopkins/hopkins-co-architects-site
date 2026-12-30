@@ -1,0 +1,59 @@
+title: Mediterranean Home on a Golf Course
+style: Mediterranean
+label: Mediterranean
+setting:
+- In Town
+cover: 01.webp
+note: |
+  Site planning was an essential element of the architectural design for this new home on a country club golf course. Inside, wide cased openings graciously link entertaining areas on the ground floor creating exciting vistas in every direction. Large windows and glass French doors face the golf course and flood the living and casual dining area with natural daylight. An adjoining open loggia provides a panoramic view of the fairways and greens. The kitchen is strategically situated between the formal and casual dining rooms. Scored and stained concrete floors are artfully coordinated with granite countertops, stainless steel appliances and kitchen cabinetry. A home office with a view of the golf course is conveniently located on the left side of the house between the garage and kitchen. Upstairs, the master bedroom, bathroom and sitting area open to a breezy balcony overlooking the links. A game room in the attic captures a commanding view of the golf course and doubles as a playroom for children.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  id: 464
+- file: 02.webp
+  shows: Facade
+  id: 465
+- file: 03.webp
+  shows: Facade
+  id: 466
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 467
+- file: 05.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 468
+- file: 06.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 469
+- file: 07.webp
+  shows: Detail
+  details:
+  - Ironwork
+  - Dormer Windows
+  id: 470
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  id: 471
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  id: 472
+- file: 10.webp
+  shows: Interior
+  room: Dining Room
+  id: 473
+- file: 11.webp
+  shows: Interior
+  room: Bathroom
+  id: 474

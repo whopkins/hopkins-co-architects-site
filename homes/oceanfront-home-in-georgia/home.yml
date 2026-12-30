@@ -1,0 +1,336 @@
+title: Oceanfront Home in Georgia
+style: West Indies
+label: West Indies
+setting:
+- On the Water
+cover: 10.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Aerial
+  id: 73
+- file: 02.webp
+  shows: Aerial
+  id: 74
+- file: 03.webp
+  shows: Aerial
+  id: 75
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 76
+- file: 05.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 77
+- file: 06.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 78
+- file: 07.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 79
+- file: 08.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 80
+- file: 09.webp
+  shows: Aerial
+  details:
+  - Swimming Pools
+  id: 81
+- file: 10.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 82
+- file: 11.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 83
+- file: 12.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 84
+- file: 13.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 85
+- file: 14.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 86
+- file: 15.webp
+  shows: Other Exterior
+  details:
+  - Windows
+  id: 87
+- file: 16.webp
+  shows: Outdoor Living
+  id: 88
+- file: 17.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 89
+- file: 18.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  - Ironwork
+  id: 90
+- file: 19.webp
+  shows: Outdoor Living
+  details:
+  - Fountains
+  id: 91
+- file: 20.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 92
+- file: 21.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 93
+- file: 22.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 94
+- file: 23.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Windows
+  - Ceilings
+  id: 95
+- file: 24.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  id: 96
+- file: 25.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Ironwork
+  id: 97
+- file: 26.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Ironwork
+  id: 98
+- file: 27.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Ironwork
+  id: 99
+- file: 28.webp
+  shows: Detail
+  details:
+  - Staircases
+  id: 100
+- file: 29.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Windows
+  id: 101
+- file: 30.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  id: 102
+- file: 31.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  id: 103
+- file: 32.webp
+  shows: Interior
+  room: Entry and Hall
+  id: 104
+- file: 33.webp
+  shows: Interior
+  room: Bathroom
+  id: 105
+- file: 34.webp
+  shows: Interior
+  room: Bathroom
+  id: 106
+- file: 35.webp
+  shows: Interior
+  room: Bathroom
+  id: 107
+- file: 36.webp
+  shows: Interior
+  room: Library or Study
+  id: 108
+- file: 37.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 109
+- file: 38.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 110
+- file: 39.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 111
+- file: 40.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 112
+- file: 41.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 113
+- file: 42.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 114
+- file: 43.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 115
+- file: 44.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 116
+- file: 45.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 117
+- file: 46.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 118
+- file: 47.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Windows
+  id: 119
+- file: 48.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Windows
+  id: 120
+- file: 49.webp
+  shows: Interior
+  room: Bar
+  id: 121
+- file: 50.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Doors
+  - Cabinetry and Millwork
+  id: 122
+- file: 51.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Doors
+  - Cabinetry and Millwork
+  id: 123
+- file: 52.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 124
+- file: 53.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Cabinetry and Millwork
+  id: 125
+- file: 54.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 126
+- file: 55.webp
+  shows: Interior
+  room: Bedroom
+  id: 127
+- file: 56.webp
+  shows: Interior
+  room: Bathroom
+  id: 128
+- file: 57.webp
+  shows: Interior
+  room: Bathroom
+  id: 129
+- file: 58.webp
+  shows: Interior
+  room: Bedroom
+  id: 130
+- file: 59.webp
+  shows: Interior
+  room: Bathroom
+  id: 131
+- file: 60.webp
+  shows: Interior
+  room: Bathroom
+  id: 132
+- file: 61.webp
+  shows: Interior
+  room: Bedroom
+  id: 133

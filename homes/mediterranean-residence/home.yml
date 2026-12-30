@@ -1,0 +1,61 @@
+title: Mediterranean Residence
+style: Mediterranean
+label: Mediterranean
+setting:
+- In the Country
+cover: 01.webp
+drawing:
+  book_page: 51
+note: |
+  The old world charm of this spacious Mediterranean style home is accentuated by masonry stucco architectural details forming window and door cornices, arches and rustication emulating stone on the entry Portico. The elegant interior entertaining areas flow graciously together through nine large cased openings that are handsomely appointed with custom milled woodwork. A light and airy kitchen is strategically located between the Great Room and Family Room and includes a counter seating area for conversation, casual dining, buffet or wet bar. A secondary staircase provides direct access from the Family Room and Kitchen to four children’s bedrooms upstairs. Light maple floors in the Great Room accentuate the twelve foot height of the beamed ceiling. Five tall arched doorways open directly from the Great Room to the Loggia, providing expansive views of the swimming pool, rear terrace and landscaped grounds.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porticos
+  id: 358
+- file: 02.webp
+  shows: Detail
+  details:
+  - Porticos
+  id: 359
+- file: 03.webp
+  shows: Detail
+  details:
+  - Windows
+  id: 360
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  - Windows
+  id: 361
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  id: 362
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Staircases
+  id: 363
+- file: 07.webp
+  shows: Interior
+  room: Kitchen
+  id: 364
+- file: 08.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 365
+- file: 09.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  id: 366

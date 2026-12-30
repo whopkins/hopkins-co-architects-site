@@ -1,0 +1,61 @@
+title: Gymnasium in the Woods
+style: Other
+label: Gymnasium
+setting:
+- In the Country
+cover: 09.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Interior
+  room: Gym
+  details:
+  - Ceilings
+  id: 321
+- file: 02.webp
+  shows: Interior
+  room: Gym
+  details:
+  - Cabinetry and Millwork
+  - Windows
+  id: 322
+- file: 03.webp
+  shows: Interior
+  room: Gym
+  details:
+  - Ceilings
+  id: 323
+- file: 04.webp
+  shows: Interior
+  room: Gym
+  details:
+  - Ceilings
+  id: 324
+- file: 05.webp
+  shows: Interior
+  room: Gym
+  details:
+  - Ceilings
+  id: 325
+- file: 06.webp
+  shows: Interior
+  room: Bathroom
+  details:
+  - Cabinetry and Millwork
+  id: 326
+- file: 07.webp
+  shows: Interior
+  room: Bathroom
+  details:
+  - Cabinetry and Millwork
+  id: 327
+- file: 08.webp
+  shows: Interior
+  room: Gym
+  details:
+  - Ceilings
+  id: 328
+- file: 09.webp
+  shows: Facade
+  id: 329

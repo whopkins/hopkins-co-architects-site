@@ -1,0 +1,73 @@
+title: Riverfront Estate in Covington
+style: Louisiana
+label: Louisiana Gallery House
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  Working as a team with talented Interior Designers is a major element of the architectural process for creating outstanding residential designs. The architectural staff of The Hopkins Company works closely with Interior Designers on virtually every home we design. In the case of this beautiful home, the Interior Designer was also the client and we were particularly proud to create an architectural environment to compliment the elegant interior appointments furnished by the owner’s shop, Villa Vici. In addition to the major residence, design requirements for this riverfront estate included a new Cabana building with guest quarters, swimming pool with flagstone terrace, a European parking court and landscaping of the grounds. Special features of this unique home include thick limestone countertops, antique pine floors, designer lighting fixtures for artwork, solid limestone mantels and twin marble showers in the master bath.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Fountains
+  - Porches and Verandas
+  - Dormer Windows
+  id: 505
+- file: 02.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 506
+- file: 03.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  id: 507
+- file: 04.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  - Swimming Pools
+  id: 508
+- file: 05.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  - Swimming Pools
+  id: 509
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 510
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 511
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 512
+- file: 09.webp
+  shows: Interior
+  room: Kitchen
+  id: 513
+- file: 10.webp
+  shows: Interior
+  room: Bathroom
+  id: 514
+- file: 11.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Doors
+  id: 515

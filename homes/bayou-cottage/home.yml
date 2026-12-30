@@ -1,0 +1,44 @@
+title: Bayou Cottage
+style: Louisiana
+label: Louisiana Cottage
+setting:
+- On the Water
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 498
+- file: 02.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 499
+- file: 03.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 500
+- file: 04.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 501
+- file: 05.webp
+  shows: Interior
+  room: Kitchen
+  id: 502
+- file: 06.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 503
+- file: 07.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 504

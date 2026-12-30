@@ -1,0 +1,87 @@
+title: Contemporary Home
+style: Contemporary
+label: Contemporary
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  id: 177
+- file: 02.webp
+  shows: Facade
+  id: 178
+- file: 03.webp
+  shows: Facade
+  id: 179
+- file: 04.webp
+  shows: Detail
+  details:
+  - Porticos
+  id: 180
+- file: 05.webp
+  shows: Interior
+  room: Dining Room
+  id: 181
+- file: 06.webp
+  shows: Interior
+  room: Dining Room
+  id: 182
+- file: 07.webp
+  shows: Interior
+  room: Dining Room
+  id: 183
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 184
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 185
+- file: 10.webp
+  shows: Interior
+  room: Kitchen
+  id: 186
+- file: 11.webp
+  shows: Interior
+  room: Kitchen
+  id: 187
+- file: 12.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Doors
+  id: 188
+- file: 13.webp
+  shows: Interior
+  room: Great Room
+  id: 189
+- file: 14.webp
+  shows: Interior
+  room: Great Room
+  id: 190
+- file: 15.webp
+  shows: Interior
+  room: Bedroom
+  id: 191
+- file: 16.webp
+  shows: Interior
+  room: Bathroom
+  id: 192
+- file: 17.webp
+  shows: Interior
+  room: Bathroom
+  id: 193
+- file: 18.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 194
+- file: 19.webp
+  shows: Facade
+  id: 195

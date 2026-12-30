@@ -1,0 +1,100 @@
+title: Historic Vieux Carre Townhome
+style: Louisiana
+label: French Quarter Townhouse
+setting:
+- In Town
+cover: 01.webp
+note: |
+  On world famous Bourbon Street in the heart of the French Quarter, this elegant home of a U. S. Ambassador was originally constructed in 1795. The historic three-story townhouse was restored as a single family residence after a shop on the ground floor and attic apartment were returned to living quarters. The courtyard façade was reconstructed to include large brick arches at the second floor matching the ground floor Loggia and carriageway openings. Simple glazing of these arches created a Solarium with sitting and informal dining areas overlooking the courtyard from the second floor. These bright and airy views of the courtyard complement the handsomely appointed interior entertaining and bedroom areas. A unique compartmentalized bathroom was designed to fit between two major rooms on the second floor, creating a Guest Suite. This award winning renovation was recognized by the Vieux Carré Commission for Outstanding Achievement in the Field of Historic Preservation.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Ironwork
+  - Dormer Windows
+  id: 475
+- file: 02.webp
+  shows: Outdoor Living
+  id: 476
+- file: 03.webp
+  shows: Outdoor Living
+  details:
+  - Fountains
+  id: 477
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 478
+- file: 05.webp
+  shows: Interior
+  room: Dining Room
+  id: 479
+- file: 06.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Ceilings
+  id: 480
+- file: 07.webp
+  shows: Detail
+  id: 481
+- file: 08.webp
+  shows: Detail
+  id: 482
+- file: 09.webp
+  shows: Facade
+  details:
+  - Ironwork
+  - Dormer Windows
+  id: 483
+- file: 10.webp
+  shows: Outdoor Living
+  details:
+  - Fountains
+  id: 484
+- file: 11.webp
+  shows: Outdoor Living
+  details:
+  - Fountains
+  id: 485
+- file: 12.webp
+  shows: Outdoor Living
+  details:
+  - Fountains
+  id: 486
+- file: 13.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Windows
+  id: 487
+- file: 14.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 488
+- file: 15.webp
+  shows: Interior
+  room: Dining Room
+  id: 489
+- file: 16.webp
+  shows: Detail
+  id: 490
+- file: 17.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 491
+- file: 18.webp
+  shows: Detail
+  id: 492
+- file: 19.webp
+  shows: Drawing
+  id: 493

@@ -1,0 +1,84 @@
+title: Charleston Courtyard Residence
+style: Colonial & English
+label: Charleston
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Walls, Fences and Gates
+  - Dormer Windows
+  id: 516
+- file: 02.webp
+  shows: Facade
+  details:
+  - Walls, Fences and Gates
+  - Dormer Windows
+  id: 517
+- file: 03.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Walls, Fences and Gates
+  id: 518
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Walls, Fences and Gates
+  id: 519
+- file: 05.webp
+  shows: Outdoor Living
+  details:
+  - Fountains
+  - Staircases
+  - Porches and Verandas
+  id: 520
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  - Fireplaces and Chimneys
+  id: 521
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 522
+- file: 08.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Fireplaces and Chimneys
+  id: 523
+- file: 09.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Ceilings
+  - Cabinetry and Millwork
+  id: 524
+- file: 10.webp
+  shows: Interior
+  room: Entry and Hall
+  id: 525
+- file: 11.webp
+  shows: Interior
+  room: Bathroom
+  details:
+  - Doors
+  id: 526
+- file: 12.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 527
+- file: 13.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 528

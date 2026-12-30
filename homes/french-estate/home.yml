@@ -1,0 +1,97 @@
+title: French Compound
+style: French
+label: French
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Walls, Fences and Gates
+  - Fountains
+  id: 150
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porticos
+  id: 151
+- file: 03.webp
+  shows: Aerial
+  details:
+  - Swimming Pools
+  id: 152
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 153
+- file: 05.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 154
+- file: 06.webp
+  shows: Interior
+  room: Entry and Hall
+  id: 155
+- file: 07.webp
+  shows: Detail
+  details:
+  - Ceilings
+  id: 156
+- file: 08.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 157
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Ceilings
+  id: 158
+- file: 10.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Cabinetry and Millwork
+  id: 159
+- file: 11.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 160
+- file: 12.webp
+  shows: Interior
+  room: Library or Study
+  id: 161
+- file: 13.webp
+  shows: Interior
+  room: Bedroom
+  details:
+  - Windows
+  id: 162
+- file: 14.webp
+  shows: Interior
+  room: Bathroom
+  id: 163
+- file: 15.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 164
+- file: 16.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  - Fireplaces and Chimneys
+  id: 165
+- file: 17.webp
+  shows: Aerial
+  details:
+  - Swimming Pools
+  id: 166

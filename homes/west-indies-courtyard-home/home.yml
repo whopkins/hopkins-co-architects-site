@@ -1,0 +1,32 @@
+title: West Indies Courtyard Home
+style: West Indies
+label: West Indies
+cover: 01.webp
+note: |
+  Conceptually, this open and airy West Indies style home was designed to combine traditional tropical design features providing shade, ventilation and protection from the elements with classic contemporary architectural appointments. The Great Room fills the entire one story wing on the left side of the residence. Matching front and rear porches expand the Great Room to include covered outdoor entertaining areas. Six pair of French doors provide a gracious flow between interior living spaces and outdoor activities. Linked to the Family Room by a large segmented arched opening, the Kitchen has been outfitted with stone countertops and the latest in commercial refrigeration equipment. Iron stair railings and an antique lantern in the Foyer provide complementary interior design details.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Other Exterior
+  id: 494
+- file: 02.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  - Ironwork
+  id: 495
+- file: 03.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  - Fireplaces and Chimneys
+  id: 496
+- file: 04.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Ceilings
+  id: 497

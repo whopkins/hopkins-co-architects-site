@@ -1,0 +1,82 @@
+title: French Regency Residence
+style: French
+label: French Manor
+cover: 01.webp
+drawing:
+  book_page: 47
+note: |
+  A stately Porte-Cochère at the center of the façade provides a covered entrance to this French manor house that was designed to combine comfort and convenience with the ability to entertain large groups. All major living areas including the Master Suite are located on the ground floor, with the exception of two upstairs Guest Suites, a morning kitchen, and roof terrace. A marble entrance hallway extends from the Foyer past a curving staircase to a Grand Parlor. Murals enveloping the staircase were painted by a local artist to depict the Southern Louisiana landscape. The Grand Parlor features a dramatic coved ceiling with lofty skylit coffers that provide an elegant entertaining area. French doors open from three sides of the Parlor onto a wide colonnaded Veranda overlooking the swimming pool, pavilion, gardens and greenhouse. Flagstone terraces graciously link outdoor living activities. The design of this new residence was awarded House of the Year 2003 by New Orleans Homes and Lifestyles.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Dormer Windows
+  id: 330
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Dormer Windows
+  id: 331
+- file: 03.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 332
+- file: 04.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 333
+- file: 05.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 334
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 335
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 336
+- file: 08.webp
+  shows: Interior
+  room: Dining Room
+  id: 337
+- file: 09.webp
+  shows: Interior
+  room: Bar
+  id: 338
+- file: 10.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  id: 339
+- file: 11.webp
+  shows: Detail
+  details:
+  - Porticos
+  id: 340
+- file: 12.webp
+  shows: Detail
+  details:
+  - Windows
+  id: 341
+- file: 13.webp
+  shows: Detail
+  details:
+  - Dormer Windows
+  id: 342

@@ -1,0 +1,106 @@
+title: Contemporary Country Home
+style: Contemporary
+label: Contemporary
+setting:
+- In the Country
+cover: 02.webp
+note: |
+  The architectural concept for a rustic farmhouse in the woods changed radically when Hurricane Katrina decimated the landscape. Instead, a vision for a bright and cheerful contemporary home with expansive views replaced the plan for a cozy cottage. The design features a compound of five gabled structures linked together in a U-shape around a central Courtyard and Swimming Pool. Surrounding the pool and terraces are three of the gabled structures with matching stucco Loggias extending from the Main House, Gym and Guest House. Front wings of the home contain a Theater, Home Office and the Master Suite. The interior of the Main House vaults to a lofty Mezzanine level that includes twin Guest Suites, a Morning Bar and a Reading niche tucked in a wide front dormer. Below, free-flowing spaces, sculptural architectural elements, walls of glass, and a limestone floor characterize the contemporary design. This exciting venue became the scene for a movie.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Other Exterior
+  id: 196
+- file: 02.webp
+  shows: Other Exterior
+  id: 197
+- file: 03.webp
+  shows: Other Exterior
+  id: 198
+- file: 04.webp
+  shows: Other Exterior
+  id: 199
+- file: 05.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  id: 200
+- file: 06.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 201
+- file: 07.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 202
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 203
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 204
+- file: 10.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 205
+- file: 11.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 206
+- file: 12.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 207
+- file: 13.webp
+  shows: Interior
+  room: Kitchen
+  id: 208
+- file: 14.webp
+  shows: Interior
+  room: Kitchen
+  id: 209
+- file: 15.webp
+  shows: Interior
+  room: Bedroom
+  id: 210
+- file: 16.webp
+  shows: Interior
+  room: Bathroom
+  id: 211
+- file: 17.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Staircases
+  id: 212
+- file: 18.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 213
+- file: 19.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  id: 214
+- file: 20.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  id: 215

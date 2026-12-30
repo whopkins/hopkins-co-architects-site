@@ -1,0 +1,42 @@
+title: Florida Beachfront Home
+style: Contemporary
+label: Contemporary Coastal
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  Secluded in a beachfront nature preserve in Destin on the emerald coast of Florida, the open and airy design of this family vacation home uniquely combines active outdoor living with the contemporary comforts of a relaxed and graciously casual interior. Heavy timber trusses support a lofty vaulted ceiling that envelopes the central living area. Brightly lit windows are strategically grouped to capture exciting views of the surrounding dunes and white sand beach. A large segmented arched opening between the Great Room and front Porch links indoor and outdoor living spaces. The Master Suite and children’s wing are independently connected to the central living area to provide privacy by zoning the home into three separate activity areas. The Kitchen plan conveniently accommodates participatory food preparation while simultaneously insuring interaction with family and friends in the Great Room. A linear, freestanding island positioned between the Kitchen and Dining area, provides abundant counter space without impeding views of natural sunlight streaming through large glass openings that face the Gulf of Mexico.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  id: 564
+- file: 02.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  - Windows
+  id: 565
+- file: 03.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  - Ceilings
+  id: 566
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  - Windows
+  id: 567
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 568

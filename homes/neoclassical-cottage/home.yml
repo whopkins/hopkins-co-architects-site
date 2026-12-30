@@ -1,0 +1,66 @@
+title: Neoclassical Cottage
+style: Neoclassical
+label: Neoclassical
+setting:
+- In Town
+cover: 02.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 1
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Staircases
+  id: 2
+- file: 03.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Staircases
+  id: 3
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 4
+- file: 05.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 5
+- file: 06.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 6
+- file: 07.webp
+  shows: Detail
+  details:
+  - Staircases
+  id: 7
+- file: 08.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  - Doors
+  id: 8
+- file: 09.webp
+  shows: Detail
+  details:
+  - Porches and Verandas
+  id: 9
+- file: 10.webp
+  shows: Detail
+  details:
+  - Dormer Windows
+  id: 10

@@ -1,0 +1,89 @@
+title: French-Style Residence
+style: French
+label: French
+setting:
+- In Town
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 343
+- file: 02.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 344
+- file: 03.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 345
+- file: 04.webp
+  shows: Detail
+  details:
+  - Doors
+  - Porticos
+  id: 346
+- file: 05.webp
+  shows: Interior
+  room: Dining Room
+  id: 347
+- file: 06.webp
+  shows: Interior
+  room: Dining Room
+  id: 348
+- file: 07.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 349
+- file: 08.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 350
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Staircases
+  id: 351
+- file: 10.webp
+  shows: Interior
+  room: Bathroom
+  details:
+  - Cabinetry and Millwork
+  id: 352
+- file: 11.webp
+  shows: Interior
+  room: Bathroom
+  id: 353
+- file: 12.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Porches and Verandas
+  id: 354
+- file: 13.webp
+  shows: Detail
+  details:
+  - Roofs
+  id: 355
+- file: 14.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  - Swimming Pools
+  id: 356
+- file: 15.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Fountains
+  id: 357

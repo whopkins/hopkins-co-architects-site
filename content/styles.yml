@@ -1,0 +1,53 @@
+# The architectural styles, in the order the filters list them.
+# 
+# To rename a style: change its name here, and add the old name under old_names.
+# Homes that still use the old name, and links to it, then keep working.
+# 
+# picture_from is the home whose cover stands for the style on the front page.
+# A style without it is left off the front page.
+- name: French
+  summary: Steep hipped roofs, slate, dormers and segmented arches.
+  book_quote: Prominent characteristics of French residential architecture include steeply pitched hipped roofs with dormer windows accenting the design.
+  book_page: 109
+  picture_from: french-chateau
+- name: Louisiana
+  summary: Raised cottages and gallery houses, with deep porches under broad roofs.
+  book_quote: Galleries usually surround the home with rows of thin wooden columns supporting the lower slope of the roof.
+  book_page: 75
+  picture_from: louisiana-cottage
+- name: West Indies
+  summary: Homes raised high above the ground, with galleries that catch the breeze.
+  book_quote: A massive, high-pitched roof is a fundamental design element of a West Indies plantation home.
+  book_page: 86
+  picture_from: coastal-marsh-house
+- name: Neoclassical
+  summary: Symmetry, tall columns and classical porticos.
+  book_quote: Neoclassical architecture is based upon ancient Greek and Roman design principles, rules of scale and proportion, and classical orders.
+  book_page: 119
+  picture_from: neoclassical-plantation
+- name: Colonial & English
+  summary: Balanced fronts, shutters and restrained classical detail.
+  book_quote: The façades of Colonial Revival homes are usually flat and symmetrical.
+  book_page: 81
+  picture_from: new-england-colonial
+  old_names:
+  - Colonial and English
+- name: Italian
+  summary: Villas with arched loggias, tile roofs and bracketed eaves.
+  book_quote: Design elements that characterize distinctly Italian architectural features include the campanile, belvedere and heavily bracketed cornices.
+  book_page: 97
+  picture_from: riverfront-italian-villa
+- name: Mediterranean
+  summary: Stucco walls, arched entries and covered loggias.
+  book_quote: Special features of Mediterranean style homes include stucco exterior walls, low-pitched terracotta barrel tile roofs, arch-topped windows and portals, and detailed masonry relief work surrounding heavily carved wooden doors.
+  book_page: 123
+  picture_from: mediterranean-residence
+- name: Contemporary
+  summary: Clean lines, tall glass and simple surfaces.
+  book_quote: Typical characteristics of Contemporary residential design are large, bold glass openings, clean lines, simple textures, modest ornamentation and use of color.
+  book_page: 125
+  picture_from: contemporary-country-home
+- name: Other
+  summary: Buildings that aren't houses, such as a gymnasium and a party barn.
+  old_names:
+  - Other buildings

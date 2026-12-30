@@ -1,0 +1,70 @@
+title: Gulf Coast Vacation Home
+style: Colonial & English
+label: Colonial Revival
+setting:
+- On the Water
+cover: 01.webp
+note: |
+  The original modern home on this beachfront site in Pass Christian was no exception to the wrath of Hurricane Katrina. The large remaining parcel of high ground with a stand of live oaks and panoramic view of the Gulf presented the perfect environment for a special vacation home. Requirements for the new design included two Master Suites, two Guest Suites, Great Room, Den, a large Kitchen and lots of Porches. The plan is symmetrically divided into two-story wings at each end of the home joined by a central Great Room on the ground floor. Two additional Guest Bedrooms are located above in the Attic. At each end of the second floor, Matching Master Suites are accessible via twin staircases in the Great Room. The Kitchen, Keeping Area and Den are located below the twin Master Suites. Every room in the house opens to one of the six porches and all have exceptional waterfront views.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 24
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 25
+- file: 03.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Staircases
+  - Ceilings
+  id: 26
+- file: 04.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 27
+- file: 05.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Ceilings
+  id: 28
+- file: 06.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Windows
+  id: 29
+- file: 07.webp
+  shows: Interior
+  room: Kitchen
+  id: 30
+- file: 08.webp
+  shows: Interior
+  room: Bathroom
+  id: 31
+- file: 09.webp
+  shows: Interior
+  room: Bedroom
+  id: 32
+- file: 10.webp
+  shows: Interior
+  room: Bedroom
+  id: 33
+- file: 11.webp
+  shows: Outdoor Living
+  details:
+  - Porches and Verandas
+  id: 34

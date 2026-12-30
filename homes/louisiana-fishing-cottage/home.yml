@@ -1,0 +1,87 @@
+title: Louisiana Fishing Cottage
+style: West Indies
+label: West Indies
+setting:
+- On the Water
+cover: 03.webp
+drawing:
+  from: one of the photos of this home
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Aerial
+  id: 449
+- file: 02.webp
+  shows: Drawing
+  id: 450
+- file: 03.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Swimming Pools
+  id: 451
+- file: 04.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Walls, Fences and Gates
+  id: 452
+- file: 05.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  - Swimming Pools
+  id: 453
+- file: 06.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  id: 454
+- file: 07.webp
+  shows: Interior
+  room: Entry and Hall
+  id: 455
+- file: 08.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Cabinetry and Millwork
+  id: 456
+- file: 09.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  - Windows
+  id: 457
+- file: 10.webp
+  shows: Interior
+  room: Kitchen
+  details:
+  - Cabinetry and Millwork
+  id: 458
+- file: 11.webp
+  shows: Interior
+  room: Bedroom
+  id: 459
+- file: 12.webp
+  shows: Interior
+  room: Entry and Hall
+  details:
+  - Staircases
+  id: 460
+- file: 13.webp
+  shows: Detail
+  details:
+  - Windows
+  id: 461
+- file: 14.webp
+  shows: Aerial
+  id: 462
+- file: 15.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 463

@@ -1,0 +1,10 @@
+# Where the homes stand. A home can have none, one or several of these.
+- name: On the Water
+  summary: Homes on lakes, rivers, bayous and the coast.
+  picture_from: southern-lakefront-home
+- name: In Town
+  summary: Homes in city neighborhoods and established communities.
+  picture_from: historic-beaux-arts-mansion
+- name: In the Country
+  summary: Homes among trees, fields and open land.
+  picture_from: southern-country-estate

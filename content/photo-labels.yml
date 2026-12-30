@@ -1,0 +1,106 @@
+# The words a photo can be labeled with. The filters are built from these lists.
+# 
+# name          what you write in home.yml
+# plural        used in links such as "All Kitchens"
+# book_page     where the book discusses it
+# filter_name   the wording in the filter list, when it differs
+# first_photo_ids   photos to lead with when someone opens that filter
+shows:
+- name: Interior
+- name: Facade
+  filter_name: Facades
+  plural: Facades
+- name: Other Exterior
+  filter_name: Other Exterior Views
+  caption: Exterior
+- name: Aerial
+  filter_name: From the Air
+  caption: From the Air
+- name: Outdoor Living
+  filter_name: Outdoor Living
+  caption: Outdoors
+- name: Detail
+  filter_name: Close Details
+- name: Drawing
+  filter_name: Drawings
+- name: Magazine Page
+  filter_name: In Magazines
+rooms:
+- name: Kitchen
+  plural: Kitchens
+  book_page: 133
+- name: Great Room
+  plural: Great Rooms
+  book_page: 157
+- name: Dining Room
+  plural: Dining Rooms
+  book_page: 147
+- name: Entry and Hall
+  plural: Entry Halls
+- name: Library or Study
+  plural: Libraries
+  book_page: 177
+- name: Bedroom
+  plural: Bedrooms
+  book_page: 165
+- name: Bathroom
+  plural: Bathrooms
+- name: Bar
+  plural: Bars
+- name: Wine Cellar
+  plural: Wine Cellars
+  book_page: 191
+- name: Home Theater
+  plural: Home Theaters
+- name: Gym
+  plural: Gyms
+details:
+- name: Porches and Verandas
+  plural: Porches
+  book_page: 199
+- name: Windows
+  book_page: 203
+- name: Doors
+  book_page: 207
+- name: Staircases
+  book_page: 211
+  first_photo_ids:
+  - 399
+  - 339
+  - 141
+  - 277
+  - 142
+  - 495
+  - 377
+  - 38
+  - 278
+  - 292
+  - 226
+  - 71
+  - 96
+  - 460
+- name: Cabinetry and Millwork
+  book_page: 217
+- name: Fireplaces and Chimneys
+  plural: Fireplaces
+  book_page: 221
+- name: Porticos
+  book_page: 225
+- name: Ironwork
+  book_page: 229
+- name: Ceilings
+  book_page: 233
+- name: Roofs
+  book_page: 235
+- name: Dormer Windows
+  book_page: 239
+- name: Swimming Pools
+  book_page: 243
+- name: Fountains
+  book_page: 249
+- name: Walls, Fences and Gates
+  plural: Walls and Gates
+  book_page: 251
+- name: Pavilions, Gazebos and Cabanas
+  plural: Pavilions and Cabanas
+  book_page: 183

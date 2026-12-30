@@ -1,0 +1,116 @@
+title: Neoclassical Plantation
+style: Neoclassical
+label: Greek Revival Plantation
+setting:
+- In the Country
+cover: 01.webp
+drawing:
+  book_page: 53
+note: |
+  Reminiscent of stately Plantation homes along the Mississippi River, this Greek Revival residence features massive Doric columns supporting the Façade of a main house flanked by symmetrical side wings. Parterre gardens and landscape ornamentation beside a manicured central lawn enhance the setting. The Main House features a strong central axis leading through the Foyer to the Great Room, rear Porch, Pool and outdoor Terraces. A grand staircase beside the Foyer leads upstairs to Children’s Bedrooms that open to front and rear Balconies. An Art room, home Theater and overflow Bedroom fill the Attic. On the ground floor, the Master Suite occupies the wing to the left of the pool and includes a Sitting room, Gym and rear Porch overlooking a private garden. The opposite wing includes the Kitchen with a Casual Dining area linked to the Garage. A Guest House facing the Pool includes an outdoor Fireplace and inviting cypress Cabana Bar.
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Dormer Windows
+  id: 430
+- file: 02.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Dormer Windows
+  id: 431
+- file: 03.webp
+  shows: Facade
+  details:
+  - Porticos
+  - Dormer Windows
+  id: 432
+- file: 04.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 433
+- file: 05.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  - Pavilions, Gazebos and Cabanas
+  id: 434
+- file: 06.webp
+  shows: Outdoor Living
+  details:
+  - Pavilions, Gazebos and Cabanas
+  - Swimming Pools
+  - Fireplaces and Chimneys
+  id: 435
+- file: 07.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Dormer Windows
+  id: 436
+- file: 08.webp
+  shows: Other Exterior
+  details:
+  - Swimming Pools
+  - Dormer Windows
+  id: 437
+- file: 09.webp
+  shows: Other Exterior
+  details:
+  - Porches and Verandas
+  id: 438
+- file: 10.webp
+  shows: Outdoor Living
+  id: 439
+- file: 11.webp
+  shows: Interior
+  room: Great Room
+  details:
+  - Fireplaces and Chimneys
+  id: 440
+- file: 12.webp
+  shows: Interior
+  room: Kitchen
+  id: 441
+- file: 13.webp
+  shows: Interior
+  room: Dining Room
+  details:
+  - Windows
+  id: 442
+- file: 14.webp
+  shows: Interior
+  room: Dining Room
+  id: 443
+- file: 15.webp
+  shows: Interior
+  room: Great Room
+  id: 444
+- file: 16.webp
+  shows: Interior
+  room: Library or Study
+  details:
+  - Cabinetry and Millwork
+  id: 445
+- file: 17.webp
+  shows: Interior
+  room: Bar
+  details:
+  - Cabinetry and Millwork
+  id: 446
+- file: 18.webp
+  shows: Aerial
+  details:
+  - Porticos
+  id: 447
+- file: 19.webp
+  shows: Facade
+  details:
+  - Porticos
+  id: 448

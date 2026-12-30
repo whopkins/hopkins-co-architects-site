@@ -1,0 +1,54 @@
+title: French Manor House
+style: French
+label: French Manor
+setting:
+- In the Country
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 56
+- file: 02.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 57
+- file: 03.webp
+  shows: Facade
+  details:
+  - Dormer Windows
+  id: 58
+- file: 04.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 59
+- file: 05.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 60
+- file: 06.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 61
+- file: 07.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 62
+- file: 08.webp
+  shows: Outdoor Living
+  details:
+  - Swimming Pools
+  - Pavilions, Gazebos and Cabanas
+  id: 63

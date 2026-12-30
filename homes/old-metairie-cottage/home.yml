@@ -1,0 +1,15 @@
+title: Old Metairie Cottage
+style: Louisiana
+label: Louisiana Cottage
+setting:
+- In Town
+cover: 01.webp
+
+# The photos, in the order the site shows them. README.md explains each line.
+photos:
+- file: 01.webp
+  shows: Facade
+  details:
+  - Porches and Verandas
+  - Dormer Windows
+  id: 64
