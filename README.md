@@ -66,6 +66,8 @@ What each line means:
 | `setting` | Any of the names in [`content/settings.yml`](content/settings.yml). Leave it out if none fits. |
 | `cover` | The photo that stands for the home in the portfolio |
 | `note` | "From the Architect" on the home's page. Leave it out if there isn't one. |
+| `note_from_pages` | Book pages the note is quoted from. The site then names the pages instead of showing the signature. |
+| `book_pages` | Pages of *Creating Your Architectural Style* that show this home, such as `[28, 63]` |
 | `shows`, `room`, `details` | Words from [`content/photo-labels.yml`](content/photo-labels.yml). Leave out any that don't apply. |
 | `id` | The photo's permanent number, added automatically. Don't change it, because saved design files use it. |
 
@@ -101,6 +103,7 @@ Settings, rooms and details work the same way in their own files, but they have 
 | --- | --- |
 | Phone numbers, addresses, email and social media links | [`content/contact.yml`](content/contact.yml) |
 | The Firm page | [`content/firm-page.yml`](content/firm-page.yml) |
+| The "How a Home Comes Together" page | [`content/planning-page.yml`](content/planning-page.yml) |
 | The photos on the front page | [`content/front-page.yml`](content/front-page.yml) |
 | Headings, buttons and quotes built into the pages | [`code/site.js`](code/site.js) |
 

@@ -17,7 +17,7 @@ A static site for an architecture firm, published by GitHub Pages from the root 
 - `tools/update_site.py` checks the YAML, turns uploads into numbered WebP files (at most 1200 px tall), and writes `generated/`. It keeps a record in `generated/made-from.json` so unchanged pictures are not remade.
 - `generated/site-data.js` sets `window.SITE`. In it, each photo is `[id, shows, room, details, width at 600 px tall, full height or 0, file]`.
 - `code/site.js` draws every page from that data, using the part of the address after `#`:
-  `start`, `portfolio`, `style-<name>`, `setting-<name>`, `photos-<label>`, `home-<folder>`, `home-<folder>--<photo position>`, `drawing-<folder>`, `book-<page>`, `file`, `file-<id>.<id>`, `firm`, `contact`.
+  `start`, `portfolio`, `style-<name>`, `setting-<name>`, `photos-<label>`, `home-<folder>`, `home-<folder>--<photo position>`, `drawing-<folder>`, `book-<page>`, `file`, `file-<id>.<id>`, `planning`, `firm`, `contact`.
 - The page shows the 600 px photo first, then the full one when the screen needs it.
 - `index.html` must also work when opened straight from disk, so use no `fetch` and no ES modules.
 

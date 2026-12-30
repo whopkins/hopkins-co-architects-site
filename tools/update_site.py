@@ -31,7 +31,7 @@ SMALL_HEIGHT = 600                   # quick version shown first
 THUMB, THUMB_COLUMNS = (360, 270), 8 # thumbnails are packed into one picture per home
 PAPER = "#fffcee"
 PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
-HOME_KEYS = {"title", "style", "label", "setting", "cover", "note", "drawing", "photos"}
+HOME_KEYS = {"title", "style", "label", "setting", "cover", "note", "note_from_pages", "book_pages", "drawing", "photos"}
 PHOTO_KEYS = {"file", "shows", "room", "details", "id"}
 
 problems, news = [], []
@@ -83,9 +83,10 @@ def home_text(home):
         top["drawing"] = home["drawing"]
     if home.get("note"):
         top["note"] = Block(home["note"].strip() + "\n")
+    pages = "".join(f"{k}: [{', '.join(map(str, home[k]))}]\n" for k in ("note_from_pages", "book_pages") if home.get(k))
     photos = [{k: p[k] for k in ("file", "shows", "room", "details", "id") if p.get(k)} for p in home["photos"]]
     dump = lambda x: yaml.safe_dump(x, sort_keys=False, allow_unicode=True, width=10**6)
-    return dump(top) + "\n# The photos, in the order the site shows them. README.md explains each line.\n" + dump({"photos": photos})
+    return dump(top) + pages + "\n# The photos, in the order the site shows them. README.md explains each line.\n" + dump({"photos": photos})
 
 
 # ---------- photos ----------
@@ -196,6 +197,12 @@ def check_words(where, field, words, allowed):
             problems.append(f'{where}: "{w}" isn\'t a {field} the site knows. Use one of: {", ".join(allowed)}.')
 
 
+def check_pages(where, pages):
+    for n in pages:
+        if not isinstance(n, int) or not (ROOT / "book" / f"pages-{n // 2 * 2:03d}-{n // 2 * 2 + 1:03d}.webp").exists():
+            problems.append(f"{where}: there is no page {n} in the book folder.")
+
+
 def load_home(folder, words):
     where = f"homes/{folder.name}/home.yml"
     home = read_yaml(folder / "home.yml")
@@ -215,6 +222,9 @@ def load_home(folder, words):
     if home["style"]:
         check_words(where, "style", [home["style"]], words["styles"])
     check_words(where, "setting", home["setting"], words["settings"])
+    for k in ("note_from_pages", "book_pages"):
+        home[k] = as_list(home.get(k))
+        check_pages(where, home[k])
     photos = []
     for p in home["photos"]:
         p = {"file": p} if isinstance(p, str) else p
@@ -309,7 +319,10 @@ def build_home(maker, folder, home):
     data = {"id": slug, "t": home["title"], "s": home["style"] or "", "sub": home.get("label") or home["style"] or "",
             "w": home["setting"], "cv": names.index(cover), "v": short_hash(*marks, cover)[:6], "p": entries}
     if home.get("note"):
-        data["note"] = " ".join(home["note"].split())
+        data["note"] = [" ".join(x.split()) for x in home["note"].split("\n\n") if x.strip()]
+        data["np"] = home["note_from_pages"]
+    if home["book_pages"]:
+        data["bp"] = home["book_pages"]
     if home.get("drawing"):
         pair = [folder / "drawing.webp", folder / "drawing-photo.webp"]
         if all(f.exists() for f in pair):
@@ -327,6 +340,7 @@ def main():
     front = read_yaml(CONTENT / "front-page.yml") or {}
     firm = read_yaml(CONTENT / "firm-page.yml") or []
     contact = read_yaml(CONTENT / "contact.yml") or {}
+    planning = read_yaml(CONTENT / "planning-page.yml") or {}
     order = [str(x) for x in read_yaml(CONTENT / "home-order.yml") or []]
     if problems:
         return
@@ -347,6 +361,8 @@ def main():
     wanted = [(f"content/front-page.yml", x["home"]) for x in front["big_photos"] + front["look_closer"]]
     wanted += [("content/front-page.yml", front["drawing"])]
     wanted += [(f"content/{f}.yml", x["picture_from"]) for f, xs in (("styles", styles), ("settings", settings)) for x in xs if x.get("picture_from")]
+    wanted += [("content/planning-page.yml", x["home"]) for x in planning["steps"]]
+    check_pages("content/planning-page.yml", [x["book_page"] for x in planning["steps"]])
     for where, home in wanted:
         if home not in homes:
             problems.append(f"{where} uses the home {home}, but there is no folder homes/{home}.")
@@ -370,6 +386,10 @@ def main():
     for i, x in enumerate(front["big_photos"]):
         if x.get("photo") and x["photo"] not in [p["file"] for p in homes[x["home"]]["photos"]]:
             problems.append(f"content/front-page.yml: {x['home']} has no photo {x['photo']}.")
+    for x in planning["steps"]:
+        there = [p["file"] for p in homes[x["home"]]["photos"]] + ["drawing.webp"] * bool(homes[x["home"]].get("drawing"))
+        if x["photo"] not in there:
+            problems.append(f"content/planning-page.yml: {x['home']} has no photo {x['photo']}.")
     data = [build_home(maker, folders[n], h) for n, h in homes.items()]
     if not homes[front["drawing"]].get("drawing"):
         problems.append(f"content/front-page.yml: {front['drawing']} has no drawing to compare.")
@@ -383,7 +403,7 @@ def main():
         head = "".join(l for l in text.splitlines(True) if l.startswith("#"))
         (CONTENT / "home-order.yml").write_text(head + "".join(f"- {n}\n" for n in new_order), encoding="utf-8")
 
-    site = {"homes": data, "styles": styles, "settings": settings, "labels": labels, "front": front, "firm": firm, "contact": contact}
+    site = {"homes": data, "styles": styles, "settings": settings, "labels": labels, "front": front, "firm": firm, "contact": contact, "planning": planning}
     text = ("// Made by tools/update_site.py from homes/ and content/. Changes made here are overwritten.\nwindow.SITE="
             + json.dumps(site, ensure_ascii=False, separators=(",", ":")) + ";\n")
     (OUT / "site-data.js").write_text(text, encoding="utf-8")

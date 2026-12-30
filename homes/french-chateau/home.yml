@@ -6,6 +6,14 @@ setting:
 cover: 01.webp
 drawing:
   book_page: 51
+note: |
+  Situated at the bend in a wide river, this French style residence emulates the charming chateaux of the Loire Valley.
+
+  During their travels to France, the owners of this manor house scoured the countryside for decorative design elements to embellish their new home. A guide led them to out-of-the-way warehouses from which they acquired gas lanterns, antique entrance doors, ironwork and furnishings. Even the casement windows are authentic, having been purchased from a French manufacturer.
+
+  Ornamental ironwork and lanterns enhance the timeless appearance of this new home that replaced a deteriorating house on a magnificent riverside site surrounded by mature moss-covered live oak trees.
+note_from_pages: [50, 13, 207]
+book_pages: [12, 17, 51, 65, 194, 206, 234, 238, 239, 254]
 
 # The photos, in the order the site shows them. README.md explains each line.
 photos:

@@ -1,0 +1,45 @@
+# The page called "How a Home Comes Together".
+# Each step has a short introduction (text), George Hopkins' own words from his book (quote, never reworded),
+# the book page they come from, and a photo from one of the homes.
+title: How a Home Comes Together
+introduction: George Hopkins’ book walks clients through planning a home of their own. These are the main steps, with his advice for each one.
+steps:
+- title: Start a Design File
+  text: Save pictures of the rooms, doors, windows and stairs you love. They show your architect what words can’t.
+  quote: It is never too soon to start a design file, even if you are just beginning to think about building a new home.
+  book_page: 33
+  home: french-provincial-residence
+  photo: 08.webp
+- title: Write Down Everything
+  text: List each room you want, how large it should be and what makes it special. Architects call this list the building program.
+  quote: Since this is a written description rather than a layout, it really does not matter what you write down first. What is important is that you write down everything.
+  book_page: 26
+  home: french-provincial-residence
+  photo: 11.webp
+- title: Group the Rooms
+  text: Rooms that work together belong near each other, such as the kitchen, dining room, pantry and garage. Each group is called a zone.
+  quote: Each zone of the home is comprised of a group of spaces that function as a unit.
+  book_page: 29
+  home: riverfront-estate-in-covington
+  photo: 07.webp
+- title: Find the Central Idea
+  text: One strong idea ties the zones together. It takes in the land, the views, the sun and the style you want.
+  quote: Developing a central design concept establishes the spine that links all of the residential zones into a harmonious composition.
+  book_page: 33
+  home: italiante-residence
+  photo: 03.webp
+- title: Match the Style to the Plan
+  text: Some homes are designed from the outside in, and others from the inside out. Either way, the style and the floor plan have to fit each other.
+  quote: To create a successful residential design, the external shape and massing of the chosen style must fit the layout of the interior spaces.
+  book_page: 55
+  home: neoclassical-plantation
+  photo: drawing.webp
+- title: Bring the Team Together
+  text: The architect brings together the interior designer, the engineer, the landscape architect and the builder, so that everyone works toward the same home.
+  quote: Many beautiful homes are the result of the cooperative efforts of the owner, architect, interior designer and landscape architect.
+  book_page: 257
+  home: palladian-villa-on-a-river
+  photo: 05.webp
+ending:
+  title: Begin with the Photos You Love
+  text: Save photos from any home on this site, add a note about what you love, and send them to the firm when you’re ready.

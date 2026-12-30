@@ -4,6 +4,7 @@ label: French
 setting:
 - In Town
 cover: 01.webp
+book_pages: [46, 60, 132, 151, 218, 254, 291]
 
 # The photos, in the order the site shows them. README.md explains each line.
 photos:
