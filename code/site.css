@@ -525,7 +525,8 @@ a.sty:hover {
   white-space: nowrap;
   margin-right: -10px;
 }
-.flip a {
+.flip a,
+.flip button {
   width: 44px;
   height: 44px;
   display: grid;
@@ -535,7 +536,8 @@ a.sty:hover {
   border-radius: 50%;
   transition: background 0.2s;
 }
-.flip a:hover {
+.flip a:hover,
+.flip button:hover {
   background: var(--pale);
 }
 .nb {
@@ -876,13 +878,54 @@ a.sty:hover {
   max-width: 68ch;
   margin: -8px 0 18px;
 }
-.draw .others {
-  margin: 14px 0 0;
+/* the front page keeps one frame for every drawing, so the page doesn't move */
+.draw:has(.turn) .cmp {
+  aspect-ratio: 16/9;
+  max-height: max(340px, calc(100vh - 230px));
+}
+.draw:has(.turn) .cmp,
+.turn {
+  max-width: max(680px, calc((100vh - 230px) * 1.95));
+}
+.draw:has(.turn) .cmp img {
+  object-position: 50% 80%;
+}
+.turn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 28px;
+  margin-top: 12px;
+}
+.turn p {
+  margin: 0;
   max-width: none;
-  color: var(--soft);
+}
+.turn .names {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 2px 24px;
+}
+.turn .names button {
+  padding: 6px 0 4px;
+  color: var(--soft);
+  border-bottom: 2px solid transparent;
+}
+.turn .names button:hover {
+  color: var(--ink);
+}
+.turn .names [aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--red);
+}
+.turn .now {
+  grid-row: 2;
+}
+.turn .flip {
+  position: static;
+  align-self: start;
+}
+.turn .now b {
+  display: none;
 }
 .cmp {
   position: relative;
@@ -1452,8 +1495,29 @@ footer {
   .under {
     justify-content: center;
   }
-  .cmp {
+  .cmp,
+  .draw:has(.turn) .cmp {
     aspect-ratio: 4/3;
+  }
+  .turn .names {
+    display: none;
+  }
+  .turn .flip {
+    align-self: center;
+  }
+  .turn .now {
+    grid-row: 1;
+    align-self: center;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+  }
+  .turn .now b {
+    display: block;
+    white-space: nowrap;
+    font:
+      17px/1.3 Cardo,
+      serif;
   }
   .cmp span {
     font-size: 15px;

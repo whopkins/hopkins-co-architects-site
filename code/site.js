@@ -107,8 +107,9 @@
     if (e.target.closest('a,button')) setTimeout(closeTip);
   };
   // Drawing and photo of the same house, with a line to drag between them
+  const pair = (h, f) => `homes/${h.id}/${f}.webp?v=${h.d[3]}`;
   const compare = (h) =>
-    `<div class="cmp" style="--ar:${h.d[0] / h.d[1]}"><img src="homes/${h.id}/drawing-photo.webp?v=${h.d[3]}" alt="Photo of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><img class="dr" src="homes/${h.id}/drawing.webp?v=${h.d[3]}" alt="Drawing of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><span>The Drawing</span><span>The Finished Home</span><i></i><input type="range" min="0" max="100" step="0.2" value="50" aria-label="Slide between the drawing and the finished home"></div>`;
+    `<div class="cmp" style="--ar:${h.d[0] / h.d[1]}"><img src="${pair(h, 'drawing-photo')}" alt="Photo of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><img class="dr" src="${pair(h, 'drawing')}" alt="Drawing of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><span>The Drawing</span><span>The Finished Home</span><i></i><input type="range" min="0" max="100" step="0.2" value="50" aria-label="Slide between the drawing and the finished home"></div>`;
   document.addEventListener('input', (e) => {
     if (e.target.matches('.cmp input')) e.target.parentNode.style.setProperty('--x', e.target.value + '%');
   });
@@ -161,12 +162,51 @@
   const cardHTML = (h) =>
     `<a class="card" href="#home-${h.id}" data-id="${h.id}"><span class="shot"><img src="${cover(h)}" alt="${esc(h.t)}" loading="lazy" width="560" height="420"><i hidden></i></span><b>${esc(h.t)}</b><small>${esc(sub(h))}</small></a>`;
 
+  // The drawings on the front page: flipAt is the one showing, kept while the visitor looks around
+  let flipAt = 0;
+  function turning(DR) {
+    const box = $('.turn'),
+      N = DR.length,
+      pics = [...main.querySelectorAll('.cmp img')];
+    const load = (h) => {
+      const m = ['drawing-photo', 'drawing'].map((f) => {
+        const x = new Image();
+        x.src = pair(h, f);
+        return x;
+      });
+      return Promise.all(m.map((x) => x.decode().catch(() => {})));
+    };
+    const label = () => {
+      const h = DR[flipAt];
+      box.querySelectorAll('[data-turn]').forEach((b, i) => b.setAttribute('aria-pressed', i === flipAt));
+      $('.flip span', box).textContent = `${flipAt + 1} of ${N}`;
+      $('.now', box).innerHTML = `<a href="#home-${h.id}">See All Photos of This Home</a><b>${esc(h.t)}</b>`;
+    };
+    const turn = async (n) => {
+      flipAt = (n + N) % N;
+      const h = DR[flipAt];
+      label();
+      await load(h);
+      if (DR[flipAt] !== h) return;
+      // Both pictures change together, so a drawing never sits beside the wrong house
+      ['drawing-photo', 'drawing'].forEach((f, i) => {
+        pics[i].src = pair(h, f);
+        pics[i].alt = `${i ? 'Drawing' : 'Photo'} of ${h.t}`;
+      });
+      load(DR[(flipAt + 1) % N]);
+    };
+    box.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) turn(b.dataset.turn ? +b.dataset.turn : flipAt + +b.dataset.by);
+    };
+    label();
+  }
   function start() {
     const S = FRONT.big_photos.map((x) => [
         by[x.home],
         best(by[x.home].p.find((p) => p[6] === x.photo) || by[x.home].p[0]),
       ]),
-      D0 = by[FRONT.drawing];
+      DR = [by[FRONT.drawing], ...H.filter((h) => h.d && h.id !== FRONT.drawing)];
     const T = SITE.styles.filter((x) => x.picture_from).map((x) => [x.name, x.picture_from]);
     const R = FRONT.look_closer.map((x) => [x.label, x.home, x.title]);
     const find = (h, x) =>
@@ -179,11 +219,7 @@
         )[0];
     main.innerHTML = `<h1 class="skip">The Hopkins Company Architects</h1><div class="hero">${S.map(([h, u], n) => `<a href="#home-${h.id}" class="${n ? '' : 'on'}" ${n ? 'tabindex="-1"' : ''}><img src="${u}" alt="${esc(h.t)}" ${n ? 'loading="lazy"' : 'fetchpriority="high"'}><span>${esc(h.t)}<small>${esc(sub(h))}</small></span></a>`).join('')}<div class="dots">${S.map(([h], n) => `<button data-dot="${n}" aria-pressed="${!n}" aria-label="Show ${esc(h.t)}"><i></i></button>`).join('')}</div></div>
 <section class="say wrap"><p>“Every home that we create will be an individual architectural expression of our Clients’ aesthetic preferences.”</p><cite>George Hopkins, Jr.</cite></section>
-<section class="sec wrap wide draw"><h2>From Drawing to Finished Home</h2><p>Drag the line across the picture. On the left is the drawing, and on the right is the ${D0.t} as it was built.</p>${compare(D0)}<p class="others">See the drawing for ${H.filter(
-      (h) => h.d && h !== D0,
-    )
-      .map((h) => `<a href="#drawing-${h.id}">${esc(h.t)}</a>`)
-      .join('')}</p></section>
+<section class="sec wrap wide draw"><h2>From Drawing to Finished Home</h2><p>Drag the line across the picture to turn the drawing into the house as it was built.</p>${compare(DR[flipAt])}<div class="turn"><p class="names">${DR.map((h, n) => `<button data-turn="${n}">${esc(h.t)}</button>`).join('')}</p><p class="now" aria-live="polite"></p><div class="flip"><button data-by="-1" aria-label="Previous drawing">←</button><span></span><button data-by="1" aria-label="Next drawing">→</button></div></div></section>
 <section class="sec wrap wide"><h2>Browse by Style</h2><div class="styles">${T.map(([s, i]) => `<a href="#style-${slug(s)}"><span class="shot"><img src="${cover(by[i])}" alt="" loading="lazy"></span><b>${esc(s)}</b><small>${plural(H.filter((h) => h.s === s).length, 'Home')}</small></a>`).join('')}</div></section>
 <section class="sec wrap wide"><h2>Browse by Setting</h2><div class="styles three">${SITE.settings
       .filter((x) => x.picture_from)
@@ -195,6 +231,7 @@
       .join('')}</div></section>
 <section class="sec wrap wide"><h2>Look Closer</h2><div class="rooms">${R.map(([x, h, n]) => `<a href="#photos-${slug(x)}"><img src="${best(find(h, x))}" alt="" loading="lazy"><span>${n}</span></a>`).join('')}</div></section>
 <section class="band"><div class="wrap wide"><img src="images/book-cover.webp" alt="Cover of Creating Your Architectural Style" width="424" height="424" loading="lazy"><div><h2>Creating Your Architectural Style</h2><p>George Hopkins’ book explains how to plan a fine home, how to recognize each architectural style, and how rooms and details come together.</p><a class="btn" href="#book">Look Inside the Book</a></div></div></section>`;
+    turning(DR);
     const A = [...main.querySelectorAll('.hero a')],
       D = [...main.querySelectorAll('.dots button')];
     let n = 0,
