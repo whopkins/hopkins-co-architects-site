@@ -911,7 +911,6 @@ a.sty:hover {
 }
 /* drawing and photo */
 .draw p {
-  max-width: 68ch;
   margin: -8px 0 18px;
 }
 /* the front page keeps one frame for every drawing, so the page doesn't move */
@@ -1128,7 +1127,6 @@ a.sty:hover {
   font:
     italic 21px/1.5 Cardo,
     serif;
-  max-width: 46em;
   margin-bottom: 26px;
 }
 .lead a {
@@ -1240,7 +1238,6 @@ textarea::placeholder {
   padding-block: 12px 30px;
 }
 .plan .intro {
-  max-width: 60ch;
   font-size: 18px;
   margin: 8px 0 0;
 }
@@ -1303,6 +1300,9 @@ textarea::placeholder {
 }
 .band.end .wrap {
   display: block;
+}
+.band.end p {
+  max-width: none;
 }
 .together ol {
   display: grid;
