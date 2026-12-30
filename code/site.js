@@ -109,7 +109,7 @@
   // Drawing and photo of the same house, with a line to drag between them
   const pair = (h, f) => `homes/${h.id}/${f}.webp?v=${h.d[3]}`;
   const compare = (h) =>
-    `<div class="cmp" style="--ar:${h.d[0] / h.d[1]}"><img src="${pair(h, 'drawing-photo')}" alt="Photo of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><img class="dr" src="${pair(h, 'drawing')}" alt="Drawing of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><span>The Drawing</span><span>The Finished Home</span><i></i><input type="range" min="0" max="100" step="0.2" value="50" aria-label="Slide between the drawing and the finished home"></div>`;
+    `<div class="cmp" style="--ar:${h.d[0] / h.d[1]}"><img src="${pair(h, 'drawing-photo')}" alt="Photo of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><img class="dr" src="${pair(h, 'drawing')}" alt="Drawing of ${esc(h.t)}" width="${h.d[0]}" height="${h.d[1]}" loading="lazy"><span>The Rendering</span><span>The Finished Home</span><i></i><input type="range" min="0" max="100" step="0.2" value="50" aria-label="Slide between the rendering and the finished home"></div>`;
   document.addEventListener('input', (e) => {
     if (e.target.matches('.cmp input')) e.target.parentNode.style.setProperty('--x', e.target.value + '%');
   });

@@ -1025,17 +1025,17 @@ a.sty:hover {
   position: absolute;
   left: 0;
   bottom: 0;
-  background: var(--bg);
-  padding: 8px 16px 4px 0;
+  background: var(--deep);
+  color: var(--bg);
+  padding: 11px 24px 9px;
   font:
-    18px Cardo,
+    clamp(21px, 1.7vw, 26px)/1.2 Cardo,
     serif;
   pointer-events: none;
 }
 .cmp span + span {
   left: auto;
   right: 0;
-  padding: 8px 0 4px 16px;
 }
 #drawing {
   max-width: 1180px;
@@ -1791,11 +1791,8 @@ footer {
       serif;
   }
   .cmp span {
-    font-size: 15px;
-    padding-right: 10px;
-  }
-  .cmp span + span {
-    padding-left: 10px;
+    font-size: 17px;
+    padding: 8px 12px 6px;
   }
   .full .bar {
     font-size: 16px;
