@@ -347,6 +347,46 @@
     const l = [...a].sort((x, y) => x - y).map((n) => `<a href="#book-${n}">${n}</a>`);
     return l.length > 1 ? `pages ${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : `page ${l[0]}`;
   };
+  // Shows d over the whole screen until ×, Escape or the back button. Returns the way to close it.
+  const overlay = (d, label, closed) => {
+    const rest = [...document.body.children];
+    let done = 0;
+    d.classList.add('full');
+    d.tabIndex = -1;
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', label);
+    const end = () => {
+      if (done) return;
+      done = 1;
+      removeEventListener('popstate', end);
+      removeEventListener('keydown', key);
+      document.removeEventListener('fullscreenchange', change);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      d.remove();
+      rest.forEach((x) => (x.inert = false));
+      if (history.state?.full) history.back();
+      closed();
+    };
+    const key = (e) => {
+      if (e.key === 'Escape') end();
+    };
+    const change = () => {
+      if (!document.fullscreenElement) end();
+    };
+    document.body.append(d);
+    rest.forEach((x) => (x.inert = true));
+    $('.x', d).onclick = end;
+    d.focus();
+    history.pushState({ full: 1 }, '');
+    addEventListener('popstate', end);
+    addEventListener('keydown', key);
+    if (d.requestFullscreen)
+      d.requestFullscreen()
+        .then(() => (done ? document.exitFullscreen() : document.addEventListener('fullscreenchange', change)))
+        .catch(() => {});
+    return end;
+  };
   let shownHome = '',
     seen = '';
   function home(id, at) {
@@ -478,18 +518,8 @@ ${
     // Full screen: only the photo, with arrow keys, swipes and Escape
     const openFull = () => {
       if (fs) return;
-      const d = document.createElement('div'),
-        rest = [...document.body.children];
-      d.className = 'full';
-      d.tabIndex = -1;
-      for (const [k, v] of [
-        ['role', 'dialog'],
-        ['aria-modal', 'true'],
-        ['aria-label', `${h.t}, full screen`],
-      ])
-        d.setAttribute(k, v);
+      const d = document.createElement('div');
       d.innerHTML = `<img alt="" draggable="false">${N > 1 ? '<button class="arr l" aria-label="Previous photo">‹</button><button class="arr r" aria-label="Next photo">›</button>' : ''}<button class="x" aria-label="Close full screen" title="Close">×</button><div class="bar"><span></span>${saveBtn(0)}</div>`;
-      document.body.append(d);
       const im = $('img', d);
       fs = {
         show: (p) => {
@@ -512,46 +542,19 @@ ${
           marks();
         },
       };
-      let done = 0;
-      const end = () => {
-        if (done) return;
-        done = 1;
-        fs = null;
-        removeEventListener('popstate', end);
-        document.removeEventListener('fullscreenchange', fc);
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-        d.remove();
-        rest.forEach((x) => (x.inert = false));
-        removeEventListener('keydown', esc);
-        if (history.state?.full) history.back();
-        $('#full')?.focus({ preventScroll: true });
-      };
-      const fc = () => {
-        if (!document.fullscreenElement) end();
-      };
-      endFull = end;
-      const esc = (e) => {
-        if (e.key === 'Escape') end();
-      };
-      addEventListener('keydown', esc);
-      $('.x', d).onclick = end;
-      d.onclick = (e) => {
-        if (e.target === d) end();
-      };
       if (N > 1) {
         $('.l', d).onclick = () => show(j - 1);
         $('.r', d).onclick = () => show(j + 1);
       }
       swipe(d);
-      rest.forEach((x) => (x.inert = true));
-      d.focus();
+      endFull = overlay(d, `${h.t}, full screen`, () => {
+        fs = null;
+        $('#full')?.focus({ preventScroll: true });
+      });
+      d.onclick = (e) => {
+        if (e.target === d) endFull();
+      };
       fs.show(h.p[j]);
-      history.pushState({ full: 1 }, '');
-      addEventListener('popstate', end);
-      if (d.requestFullscreen)
-        d.requestFullscreen()
-          .then(() => (done ? document.exitFullscreen() : document.addEventListener('fullscreenchange', fc)))
-          .catch(() => {});
     };
     let endFull = () => {};
     $('#full').onclick = openFull;
@@ -755,16 +758,20 @@ ${
     ],
   ];
   // Each pair of pages comes in two sizes, and the browser picks the one its screen needs
+  const pages = (n) => `pages-${String(2 * n - 2).padStart(3, '0')}-${String(2 * n - 1).padStart(3, '0')}.webp`;
   const spread = (img, n) => {
-    const file = `pages-${String(2 * n - 2).padStart(3, '0')}-${String(2 * n - 1).padStart(3, '0')}.webp`;
+    const file = pages(n);
     img.sizes = 'min(88vw, 1150px)';
     img.srcset = `generated/small-book/${file} 1400w, book/${file} 2400w`;
   };
   const SP = Array.from({ length: 153 }, (_, i) => i + 1).filter((n) => ![3, 6, 150].includes(n));
   let reader = null; // the home a visitor came from, for the link back
   function book(pg) {
-    main.innerHTML = `<div class="wrap book">${reader ? `<a class="back" href="#home-${reader.id}"><span aria-hidden="true">←</span> Back to ${esc(reader.t)}</a>` : ''}<div class="ttl" style="padding-top:12px"><h1>Creating Your Architectural Style</h1><span>George D. Hopkins, Jr., Ph.D., Architect</span></div><div class="spread"><img id="sp" alt="" width="1600" height="796"><button class="arr" id="prev" aria-label="Previous pages">‹</button><button class="arr" id="next" aria-label="Next pages">›</button></div><p class="cap" style="padding-top:8px" aria-live="polite"></p><div class="toc">${TOC.map(([t, a]) => `<section><h3>${t}</h3>${a.map(([x, n]) => `<button data-pg="${n}">${x}</button>`).join('')}</section>`).join('')}</div></div>`;
-    let i;
+    main.innerHTML = `<div class="wrap book">${reader ? `<a class="back" href="#home-${reader.id}"><span aria-hidden="true">←</span> Back to ${esc(reader.t)}</a>` : ''}<div class="ttl" style="padding-top:12px"><h1>Creating Your Architectural Style</h1><span>George D. Hopkins, Jr., Ph.D., Architect</span><button class="btn" id="read">Enlarge to Read</button></div><div class="spread"><img id="sp" alt="" width="1600" height="796"><button class="arr" id="prev" aria-label="Previous pages">‹</button><button class="arr" id="next" aria-label="Next pages">›</button></div><p class="cap" style="padding-top:8px" aria-live="polite"></p><div class="toc">${TOC.map(([t, a]) => `<section><h3>${t}</h3>${a.map(([x, n]) => `<button data-pg="${n}">${x}</button>`).join('')}</section>`).join('')}</div></div>`;
+    let i,
+      zoom = null,
+      endZoom = () => {},
+      right = pg % 2; // the page a visitor came for: 1 is the right-hand one
     const to = (x) => {
       i = Math.max(0, Math.min(SP.length - 1, x));
       const n = SP[i];
@@ -772,14 +779,126 @@ ${
       $('#sp').alt = n === 1 ? 'Opening Page' : `Pages ${2 * n - 2} and ${2 * n - 1}`;
       $('.cap').textContent =
         n === 1 ? 'Opening Page' : n === 153 ? 'Acknowledgements' : `Pages ${2 * n - 2} and ${2 * n - 1}`;
+      if (zoom) zoom();
       [1, -1, 2].forEach((d) => {
         if (SP[i + d]) spread(new Image(), SP[i + d]);
       });
     };
-    const page = (n) => to(SP.indexOf(Math.floor(n / 2) + 1));
+    const page = (n) => {
+      right = n % 2;
+      to(SP.indexOf(Math.floor(n / 2) + 1));
+    };
+    const turn = (d) => {
+      right = 0;
+      to(i + d);
+    };
+    // Full screen: first the whole spread, then close enough to read. Drag, swipe or scroll to move around.
+    const openZoom = (at) => {
+      if (zoom) return;
+      const d = document.createElement('div');
+      d.className = 'reading';
+      d.innerHTML = `<div class="pan" tabindex="0"><img alt="" draggable="false"></div><div class="tools"><button data-by="-1" aria-label="Previous pages">‹</button><span aria-live="polite"></span><button data-by="1" aria-label="Next pages">›</button><button class="in"></button><button class="x" aria-label="Close full screen" title="Close">×</button></div>`;
+      const pan = $('.pan', d),
+        im = $('img', d),
+        RATIO = 1600 / 796,
+        // The middle of each of the book's four columns of text, across the spread
+        COLS = [0.145, 0.352, 0.646, 0.854];
+      let close = false,
+        from = null,
+        dragged = false;
+      const whole = () => Math.min(pan.clientWidth, pan.clientHeight * RATIO);
+      // At 2400 px the print is the size of ordinary text. On a phone, one column fills the screen.
+      const near = () => Math.max(1.5 * whole(), Math.min(2400, (pan.clientWidth - 20) / 0.196));
+      const size = (x, y) => {
+        const w = close ? near() : whole();
+        im.style.width = w + 'px';
+        d.classList.toggle('close', close);
+        $('.in', d).textContent = close ? 'Zoom Out' : 'Zoom In';
+        if (!close) return;
+        if (pan.clientWidth < 700) x = COLS.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
+        pan.scrollTo(x * w - pan.clientWidth / 2, (y * w) / RATIO - pan.clientHeight / 2);
+      };
+      // Where a page starts: the first column, just above the heading
+      const start = () => size(right ? COLS[2] : COLS[0], 0.08 + (pan.clientHeight * RATIO) / near() / 2);
+      const spot = (e, el) => {
+        const r = el.getBoundingClientRect();
+        return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+      };
+      zoom = () => {
+        const n = SP[i],
+          file = pages(n);
+        im.alt = $('#sp').alt;
+        im.src = `generated/small-book/${file}`;
+        const m = new Image();
+        m.onload = () => {
+          if (SP[i] === n) im.src = m.src;
+        };
+        m.src = `book/${file}`;
+        $('.tools span', d).textContent = $('.book .cap').textContent.replace(' and ', '–');
+        $('[data-by="-1"]', d).disabled = i === 0;
+        $('[data-by="1"]', d).disabled = i === SP.length - 1;
+        start();
+      };
+      endZoom = overlay(d, 'The book, full screen', () => {
+        zoom = null;
+        removeEventListener('resize', fit);
+        $('#read')?.focus({ preventScroll: true });
+      });
+      const fit = () => {
+        const x = (pan.scrollLeft + pan.clientWidth / 2) / im.clientWidth,
+          y = (pan.scrollTop + pan.clientHeight / 2) / im.clientHeight;
+        size(x, y);
+      };
+      addEventListener('resize', fit);
+      // On a phone the whole spread is no larger than it was on the page, so go straight to the text
+      close = pan.clientWidth < 900;
+      zoom();
+      if (close && at) size(...at);
+      pan.focus({ preventScroll: true });
+      $('.in', d).onclick = () => {
+        close = !close;
+        start();
+      };
+      d.querySelectorAll('[data-by]').forEach((b) => (b.onclick = () => turn(+b.dataset.by)));
+      // A mouse drags the page. Fingers scroll it, and swipe to turn when the whole spread shows.
+      pan.onpointerdown = (e) => {
+        dragged = false;
+        from = [e.clientX, e.clientY, pan.scrollLeft, pan.scrollTop];
+      };
+      pan.onpointermove = (e) => {
+        if (!from || e.pointerType !== 'mouse' || !e.buttons) return;
+        const x = e.clientX - from[0],
+          y = e.clientY - from[1];
+        if (Math.abs(x) + Math.abs(y) > 5) dragged = true;
+        if (dragged) pan.scrollTo(from[2] - x, from[3] - y);
+      };
+      pan.onpointerup = (e) => {
+        if (from && !close && Math.abs(e.clientX - from[0]) > 45) {
+          dragged = true;
+          turn(e.clientX < from[0] ? 1 : -1);
+        }
+        from = null;
+      };
+      im.onclick = (e) => {
+        if (dragged) return;
+        const at = spot(e, im);
+        close = !close;
+        size(...at);
+      };
+      d.onkeydown = (e) => {
+        if (close || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        turn(e.key === 'ArrowRight' ? 1 : -1);
+        e.preventDefault();
+      };
+    };
+    $('#read').onclick = () => openZoom();
+    $('#sp').onclick = (e) => {
+      const r = e.target.getBoundingClientRect();
+      openZoom([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
+    };
     pg ? page(pg) : to(0);
-    $('#prev').onclick = () => to(i - 1);
-    $('#next').onclick = () => to(i + 1);
+    $('#prev').onclick = () => turn(-1);
+    $('#next').onclick = () => turn(1);
     main.querySelectorAll('[data-pg]').forEach(
       (b) =>
         (b.onclick = () => {
@@ -788,11 +907,15 @@ ${
         }),
     );
     const key = (e) => {
-      if (e.key === 'ArrowRight') to(i + 1);
-      if (e.key === 'ArrowLeft') to(i - 1);
+      if (zoom) return;
+      if (e.key === 'ArrowRight') turn(1);
+      if (e.key === 'ArrowLeft') turn(-1);
     };
     addEventListener('keydown', key);
-    stop = () => removeEventListener('keydown', key);
+    stop = () => {
+      removeEventListener('keydown', key);
+      endZoom();
+    };
   }
 
   const what = (p) =>
