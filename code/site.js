@@ -371,8 +371,8 @@
         : [];
     main.innerHTML = `<div class="wrap wide"><a class="back" href="#${from || 'portfolio'}"><span aria-hidden="true">←</span> ${from ? 'Personal Design File' : mode === 'photos' && list !== H && shown < P.length ? `Back to ${plural(shown, 'Photo')}` : L < H.length ? `Back to ${plural(L, 'Home')}` : 'Portfolio'}</a>
 <div class="ttl top-ttl"><div><div class="tags">${h.s ? `<a class="sty" href="#style-${slug(h.s)}" title="See every home in this style">${esc(h.sub)}</a>` : '<span class="sty">Style to be confirmed</span>'}${h.w.map((x) => `<a class="sty" href="#setting-${slug(x)}" title="See every home ${x.toLowerCase()}">${x}</a>`).join('')}</div><h1>${esc(h.t)}</h1></div>${L > 1 ? `<nav class="flip" aria-label="Browse homes"><a href="#home-${pv.id}" data-id="${pv.id}" aria-label="Previous home, ${esc(pv.t)}" title="${esc(pv.t)}">←</a><span>${n + 1} of ${L}</span><a href="#home-${nx.id}" data-id="${nx.id}" aria-label="Next home, ${esc(nx.t)}" title="${esc(nx.t)}">→</a></nav>` : ''}</div>
-<div class="view${N > 1 ? '' : ' one'}"><div class="stage"><img alt="" id="big" draggable="false">${N > 1 ? '<button class="arr" id="prev" aria-label="Previous photo">‹</button><button class="arr" id="next" aria-label="Next photo">›</button>' : ''}</div>
-<div class="tiles">${N > 1 ? h.p.map((p, j) => `<button data-j="${j}" style="${bg(h, j)}" aria-label="Photo ${j + 1}, ${esc(lab({ v: p[1], r: p[2] }))}" title="${esc(lab({ v: p[1], r: p[2] }))}"></button>`).join('') : ''}</div><div class="under"><p class="cap" aria-live="polite"></p><p class="see"></p><span class="acts">${saveBtn(0)}<button id="full">Full Screen</button></span></div></div>
+<div class="view${N > 1 ? '' : ' one'}"><div class="pane"><div class="keep" style="--min:${Math.min(...h.p.map((p) => p[4] / 600)).toFixed(3)};--mh:${Math.max(...h.p.map((p) => p[5] || 600))}px"><div class="stage"><img alt="" id="big" draggable="false">${N > 1 ? '<button class="arr" id="prev" aria-label="Previous photo">‹</button><button class="arr" id="next" aria-label="Next photo">›</button>' : ''}</div><div class="under"><p class="cap" aria-live="polite"></p><p class="see"></p><span class="acts">${saveBtn(0)}<button id="full">Full Screen</button></span></div></div></div>
+<div class="tiles">${N > 1 ? h.p.map((p, j) => `<button data-j="${j}" style="${bg(h, j)}" aria-label="Photo ${j + 1}, ${esc(lab({ v: p[1], r: p[2] }))}" title="${esc(lab({ v: p[1], r: p[2] }))}"></button>`).join('') : ''}</div></div>
 ${h.d ? `<section class="sec draw" id="drawing"><h2>From Drawing to Finished Home</h2><p>Drag the line across the picture to turn the drawing into the house as it was built.${h.d[2] ? ` The drawing is from <a href="#book-${h.d[2]}">page ${h.d[2]} of George Hopkins’ book</a>.` : ''}</p>${compare(h)}</section>` : ''}
 <div class="info${h.note ? '' : ' solo'}">${h.note ? `<section class="note"><h2>From the Architect</h2>${h.note.map((x) => `<p>${esc(x)}</p>`).join('')}${h.np.length ? `<p class="from">From ${pageLinks(h.np)} of George Hopkins’ book</p>` : '<img src="images/george-hopkins-signature.png" alt="Signed, George Hopkins" width="200">'}</section>` : ''}<section><h2>Find in This Home</h2><div class="jump">${[...tags].map(([x, j]) => `<button data-j="${j}">${esc(x)}</button>`).join('')}</div>${h.bp ? `<h2>See This Home in the Book</h2><div class="jump"><span>${h.bp.length > 1 ? 'Pages' : 'Page'}</span>${h.bp.map((n) => `<a href="#book-${n}" aria-label="Page ${n}">${n}</a>`).join('')}</div>` : ''}</section></div>
 ${near.length ? `<section class="sec"><h2>${h.s === 'Other' ? 'Also in Other' : `More ${esc(h.s)} Homes`}</h2><div class="cards near">${near.map(cardHTML).join('')}</div></section>` : ''}
@@ -446,25 +446,33 @@ ${
       });
       if (need()) setTimeout(() => [1, -1].forEach((q) => fetchLarge(h.p[(j + q + N) % N])), 350);
     };
-    // Choose the number of columns that lets every tile fit beside the photo
-    const box = $('.tiles'),
+    // Tiles are about 160 px wide, so the photo gets the room, and smaller when a home has many photos.
+    // They only grow past that, up to 190, when the photo is already as tall as the window allows.
+    const TILE = 160,
+      BIG = 190,
+      GAP = 5,
+      box = $('.tiles'),
+      view = $('.view'),
       fit = () => {
-        if (N < 2) return;
-        if (innerWidth <= 900) {
-          box.style.removeProperty('--fit');
-          return;
-        }
-        const w = box.clientWidth - 8,
-          y = box.clientHeight - 8;
+        view.style.removeProperty('--col');
+        box.style.removeProperty('--fit');
+        if (N < 2 || innerWidth <= 900) return;
+        const most = box.offsetWidth - 6,
+          high = parseFloat(getComputedStyle(box).maxHeight) - 8,
+          tall = (n, t) => Math.ceil(N / n) * (t * 0.75 + GAP) - GAP,
+          size = (n, w) => (w - GAP * (n - 1)) / n;
         let n = 2;
-        for (; n < 14; n++) {
-          const r = Math.ceil(N / n);
-          if (((r * (w - 5 * (n - 1))) / n) * 0.75 + 5 * (r - 1) <= y) break;
-        }
+        while (n < 14 && tall(n, TILE) > high) n++;
+        const spare = view.clientWidth - 20 - high * 1.5,
+          col = Math.min(most, Math.max(n * TILE + GAP * (n - 1), spare));
+        for (n = 2; n < 14 && tall(n, size(n, col)) > high; n++);
+        while (n < N && size(n, col) > BIG && size(n + 1, col) > 135) n++;
+        view.style.setProperty('--col', Math.min(col, n * BIG + GAP * (n - 1)) + 'px');
         box.style.setProperty('--fit', n);
       };
     const ro = new ResizeObserver(fit);
-    ro.observe(box);
+    ro.observe(view);
+    addEventListener('resize', fit);
     fit();
     // Full screen: only the photo, with arrow keys, swipes and Escape
     const openFull = () => {
@@ -609,6 +617,7 @@ ${
       removeEventListener('keydown', key);
       clearTimeout(all);
       ro.disconnect();
+      removeEventListener('resize', fit);
       endFull();
     };
   }
