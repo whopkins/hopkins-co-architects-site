@@ -92,7 +92,7 @@
     if (told) return;
     told = '1';
     store('hopkins-tip', told);
-    tip.innerHTML = `<p>Saved to your Personal Design File. When you’re ready, you can send all your photos to the firm.</p>${$('.full') ? '' : '<a href="#file">See It</a>'}<button aria-label="Close">×</button>`;
+    tip.innerHTML = `<p>Saved to your Personal Design File. You may send your selections to the firm at any time.</p>${$('.full') ? '' : '<a href="#file">View</a>'}<button aria-label="Close">×</button>`;
     $('.full')?.append(tip);
     tip.inert = false;
     tip.classList.add('on');
@@ -220,7 +220,7 @@
         )[0];
     main.innerHTML = `<h1 class="skip">The Hopkins Company Architects</h1><div class="hero">${S.map(([h, u, y], n) => `<a href="#home-${h.id}" class="${n ? '' : 'on'}" ${n ? 'tabindex="-1"' : ''}><img src="${u}" style="object-position:50% ${y}%" alt="${esc(h.t)}" ${n ? 'loading="lazy"' : 'fetchpriority="high"'}><span>${esc(h.t)}<small>${esc(sub(h))}</small></span></a>`).join('')}<div class="dots">${S.map(([h], n) => `<button data-dot="${n}" aria-pressed="${!n}" aria-label="Show ${esc(h.t)}"><i></i></button>`).join('')}</div></div>
 <section class="say wrap"><p>“Every home that we create will be an individual architectural expression of our Clients’ aesthetic preferences.”</p><cite>George Hopkins, Jr.</cite></section>
-<section class="sec wrap wide draw"><h2>From Drawing to Finished Home</h2><p>Drag the line across the picture to turn the drawing into the house as it was built.</p>${compare(DR[flipAt])}<div class="turn"><p class="names">${DR.map((h, n) => `<button data-turn="${n}">${esc(h.t)}</button>`).join('')}</p><p class="now" aria-live="polite"></p><div class="flip"><button data-by="-1" aria-label="Previous drawing">←</button><span></span><button data-by="1" aria-label="Next drawing">→</button></div></div></section>
+<section class="sec wrap wide draw"><h2>From Drawing to Finished Home</h2><p>Move the line across the picture to compare the architect’s drawing with the completed home.</p>${compare(DR[flipAt])}<div class="turn"><p class="names">${DR.map((h, n) => `<button data-turn="${n}">${esc(h.t)}</button>`).join('')}</p><p class="now" aria-live="polite"></p><div class="flip"><button data-by="-1" aria-label="Previous drawing">←</button><span></span><button data-by="1" aria-label="Next drawing">→</button></div></div></section>
 <section class="sec wrap wide"><h2>Browse by Style</h2><div class="styles">${T.map(([s, i]) => `<a href="#style-${slug(s)}"><span class="shot"><img src="${cover(by[i])}" alt="" loading="lazy"></span><b>${esc(s)}</b><small>${plural(H.filter((h) => h.s === s).length, 'Home')}</small></a>`).join('')}</div></section>
 <section class="sec wrap wide"><h2>Browse by Setting</h2><div class="styles three">${SITE.settings
       .filter((x) => x.picture_from)
@@ -267,7 +267,7 @@
   const tile = (p) =>
     `<div class="ph"><a href="#home-${p.h.id}--${p.j + 1}"><span class="shot"><i style="${bg(p.h, p.j)}"></i></span><small>${esc(p.h.t)}</small></a>${saveBtn(p.k, 'mini')}</div>`;
   function portfolio() {
-    main.innerHTML = `<div class="wrap wide port"><aside class="side" aria-label="Filters"></aside><section><div class="res" aria-live="polite"></div><div class="about" hidden></div><div class="cards">${H.map(cardHTML).join('')}</div><div class="photos" hidden></div><p class="none" hidden>Nothing matches all of those filters. Remove one to see more.</p></section></div>`;
+    main.innerHTML = `<div class="wrap wide port"><aside class="side" aria-label="Filters"></aside><section><div class="res" aria-live="polite"></div><div class="about" hidden></div><div class="cards">${H.map(cardHTML).join('')}</div><div class="photos" hidden></div><p class="none" hidden>No homes or photographs match every filter selected. Remove a filter to see more.</p></section></div>`;
     $('.side').innerHTML =
       `<div class="seg"><button data-mode="homes">Homes</button><button data-mode="photos">Photos</button></div><button id="fbtn" aria-expanded="false">Filters</button><div class="opts">${GROUPS.map(([k, t, o]) => `<details data-g="${k}" ${open[k] || F[k].size ? 'open' : ''}><summary>${t}</summary>${o.map((x) => `<button class="f" data-k="${k}" data-x="${esc(x)}">${esc(VIEW[x] || x)}<span></span></button>`).join('')}</details>`).join('')}</div>`;
     $('.side').ontoggle = 0;
@@ -374,7 +374,7 @@
 <div class="ttl top-ttl"><div><div class="tags">${h.s ? `<a class="sty" href="#style-${slug(h.s)}" title="See every home in this style">${esc(h.sub)}</a>` : '<span class="sty">Style to be confirmed</span>'}${h.w.map((x) => `<a class="sty" href="#setting-${slug(x)}" title="See every home ${x.toLowerCase()}">${x}</a>`).join('')}</div><h1>${esc(h.t)}</h1></div>${L > 1 ? `<nav class="flip" aria-label="Browse homes"><a href="#home-${pv.id}" data-id="${pv.id}" aria-label="Previous home, ${esc(pv.t)}" title="${esc(pv.t)}">←</a><span>${n + 1} of ${L}</span><a href="#home-${nx.id}" data-id="${nx.id}" aria-label="Next home, ${esc(nx.t)}" title="${esc(nx.t)}">→</a></nav>` : ''}</div>
 <div class="view${N > 1 ? '' : ' one'}"><div class="pane"><div class="keep" style="--min:${Math.min(...h.p.map((p) => p[4] / 600)).toFixed(3)};--mh:${Math.max(...h.p.map((p) => p[5] || 600))}px"><div class="stage"><img alt="" id="big" draggable="false">${N > 1 ? '<button class="arr" id="prev" aria-label="Previous photo">‹</button><button class="arr" id="next" aria-label="Next photo">›</button>' : ''}</div><div class="under"><p class="cap" aria-live="polite"></p><p class="see"></p><span class="acts">${saveBtn(0)}<button id="full">Full Screen</button></span></div></div></div>
 <div class="tiles">${N > 1 ? h.p.map((p, j) => `<button data-j="${j}" style="${bg(h, j)}" aria-label="Photo ${j + 1}, ${esc(lab({ v: p[1], r: p[2] }))}" title="${esc(lab({ v: p[1], r: p[2] }))}"></button>`).join('') : ''}</div></div>
-${h.d ? `<section class="sec draw" id="drawing"><h2>From Drawing to Finished Home</h2><p>Drag the line across the picture to turn the drawing into the house as it was built.${h.d[2] ? ` The drawing is from <a href="#book-${h.d[2]}">page ${h.d[2]} of George Hopkins’ book</a>.` : ''}</p>${compare(h)}</section>` : ''}
+${h.d ? `<section class="sec draw" id="drawing"><h2>From Drawing to Finished Home</h2><p>Move the line across the picture to compare the architect’s drawing with the completed home.${h.d[2] ? ` The drawing is from <a href="#book-${h.d[2]}">page ${h.d[2]} of George Hopkins’ book</a>.` : ''}</p>${compare(h)}</section>` : ''}
 <div class="info${h.note ? '' : ' solo'}">${h.note ? `<section class="note"><h2>From the Architect</h2>${h.note.map((x) => `<p>${esc(x)}</p>`).join('')}${h.np.length ? `<p class="from">From ${pageLinks(h.np)} of George Hopkins’ book</p>` : '<img src="images/george-hopkins-signature.png" alt="Signed, George Hopkins" width="200">'}</section>` : ''}<section><h2>Find in This Home</h2><div class="jump">${[...tags].map(([x, j]) => `<button data-j="${j}">${esc(x)}</button>`).join('')}</div>${h.bp ? `<h2>See This Home in the Book</h2><div class="jump"><span>${h.bp.length > 1 ? 'Pages' : 'Page'}</span>${h.bp.map((n) => `<a href="#book-${n}" aria-label="Page ${n}">${n}</a>`).join('')}</div>` : ''}</section></div>
 ${near.length ? `<section class="sec"><h2>${h.s === 'Other' ? 'Also in Other' : `More ${esc(h.s)} Homes`}</h2><div class="cards near">${near.map(cardHTML).join('')}</div></section>` : ''}
 ${
@@ -633,7 +633,7 @@ ${
       })
       .join(
         '',
-      )}</ol></div><section class="band end"><div class="wrap"><h2>${esc(PLAN.ending.title)}</h2><p>${esc(PLAN.ending.text)}</p><p class="links"><a class="btn" href="#file">Open My Personal Design File</a><a class="btn line" href="#portfolio">Browse the Homes</a></p></div></section>`;
+      )}</ol></div><section class="band end"><div class="wrap"><h2>${esc(PLAN.ending.title)}</h2><p>${esc(PLAN.ending.text)}</p><p class="links"><a class="btn" href="#file">Open Personal Design File</a><a class="btn line" href="#portfolio">Browse the Homes</a></p></div></section>`;
   }
   function firm() {
     const st = Object.fromEntries(FIRM.find((f) => f.title === 'Statistics').list.map((x) => x.split(': ')));
@@ -800,16 +800,17 @@ ${
       ? 'Staircase'
       : p.r || ((p.v === 'Detail' || p.v === 'Other Exterior') && p.e[0]) || lab(p);
   function file(shared) {
+    closeTip();
     const ids = shared ? [...new Set(shared.split('.').map(Number))].filter((k) => PK.has(k)) : [...saved],
       n = ids.length,
       link = location.href.split('#')[0] + '#file-' + ids.join('.');
     const quote =
       '<p class="lead">“It is never too soon to start a design file, even if you are just beginning to think about building a new home.” <a href="#book-33">George Hopkins, page 33 of the book</a></p>';
     if (!n) {
-      main.innerHTML = `<div class="wrap filepage"><h1>Personal Design File</h1>${quote}<p>This is your own collection of photos from this site. Press “Save to Personal Design File” under a photo you love, or the + on a small one. Your photos gather here, and you can send them all to the firm with a note.</p><p class="links"><a class="btn" href="#photos-staircases">Staircases</a><a class="btn" href="#photos-kitchen">Kitchens</a><a class="btn" href="#photos-porches-and-verandas">Porches</a><a class="btn" href="#portfolio">All Homes</a></p><p class="after">New to planning a home? See <a href="#planning">How a Home Comes Together</a>.</p></div>`;
+      main.innerHTML = `<div class="wrap filepage"><h1>Personal Design File</h1>${quote}<p>A private collection of the photographs that reflect your taste. Select “Save to Personal Design File” beneath any photograph, or the + on a smaller one. Your selections are kept here, ready to share with the firm along with your notes.</p><p class="links"><a class="btn" href="#photos-staircases">Staircases</a><a class="btn" href="#photos-kitchen">Kitchens</a><a class="btn" href="#photos-porches-and-verandas">Porches</a><a class="btn" href="#portfolio">All Homes</a></p><p class="after">To learn how a home is planned, see <a href="#planning">How a Home Comes Together</a>.</p></div>`;
       return;
     }
-    main.innerHTML = `<div class="wrap wide filepage"><h1>${shared ? 'A Personal Design File' : 'Personal Design File'}</h1>${shared ? `<p class="lead">${plural(n, 'photo')} someone saved from this site.</p><p><button class="btn" id="take">Add These to My Personal Design File</button></p>` : quote}<div class="${shared ? '' : 'filecols'}"><div class="photos">${ids.map((k) => tile(PK.get(k))).join('')}</div>${shared ? '' : `<aside><h2>Send It to the Firm</h2><label for="note">What do you love about these?</label><textarea id="note" rows="5" placeholder="The curve of this staircase, the light in this kitchen">${esc(note)}</textarea><a class="btn" id="send">Email My Personal Design File</a><button class="btn line" id="copy">Copy a Link to It</button><p class="fine" aria-live="polite">This opens an email to the firm in your own mail program. Nothing goes out until you press send there.</p></aside>`}</div></div>`;
+    main.innerHTML = `<div class="wrap wide filepage"><h1>${shared ? 'A Personal Design File' : 'Personal Design File'}</h1>${shared ? `<p class="lead">${plural(n, 'photo')} selected from this site.</p><p><button class="btn" id="take">Add These to My Personal Design File</button></p>` : quote}<div class="${shared ? '' : 'filecols'}"><div class="photos">${ids.map((k) => tile(PK.get(k))).join('')}</div>${shared ? '' : `<aside><h2>Share with the Firm</h2><label for="note">Notes for the Architect</label><textarea id="note" rows="5" placeholder="The proportions of a staircase, the natural light in a kitchen">${esc(note)}</textarea><a class="btn" id="send">Email My Design File to the Firm</a><button class="btn line" id="copy">Copy a Link to This File</button><p class="fine" aria-live="polite">This opens a message to the firm in your own email program, for you to review and send.</p></aside>`}</div></div>`;
     marks();
     if (shared) {
       $('#take').onclick = () => {
@@ -830,7 +831,7 @@ ${
         encodeURIComponent('My Personal Design File') +
         '&body=' +
         encodeURIComponent(
-          `Hello,\n\nThese are the photos I saved from your website:\n\n${L.join('\n')}\n${note.trim() ? `\nWhat I love about them:\n${note.trim()}\n` : ''}\nSee them all together:\n${link}\n`,
+          `Hello,\n\nI have selected the following photographs from your website:\n\n${L.join('\n')}\n${note.trim() ? `\nNotes for the architect:\n${note.trim()}\n` : ''}\nThe complete selection may be viewed here:\n${link}\n`,
         );
     };
     mail();
@@ -846,7 +847,9 @@ ${
       } catch {
         ok = 0;
       }
-      $('.fine').textContent = ok ? 'Copied. Anyone who opens the link sees these photos.' : `Copy this link: ${link}`;
+      $('.fine').textContent = ok
+        ? 'The link has been copied. Anyone who opens it will see these photographs.'
+        : `Copy this link: ${link}`;
     };
   }
 
