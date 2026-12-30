@@ -10,7 +10,7 @@ const F={s:new Set,r:new Set,e:new Set,v:new Set};let mode='homes',list=H,open={
 const GROUPS=[['s','Style',NAMES,p=>[p.h.s]],['r','Room',['Kitchen','Great room','Dining room','Entry and hall','Library or study','Bedroom','Bathroom','Bar','Wine cellar','Home theater','Gym'],p=>[p.r]],['e','Design element',Object.keys(PG).filter(k=>P.some(p=>p.e.includes(k))),p=>p.e],['v','View',Object.keys(VIEW),p=>[p.v]]];
 const GET=Object.fromEntries(GROUPS.map(g=>[g[0],g[3]]));
 const hit=(p,skip)=>GROUPS.every(([k])=>k===skip||!F[k].size||GET[k](p).some(x=>F[k].has(x)));
-const bg=(h,j)=>{const n=h.p.length,c=Math.min(C,n),r=Math.ceil(n/C);return `background-image:url(t/${h.i}.webp);background-size:${c*100}% ${r*100}%;background-position:${c>1?j%C/(c-1)*100:0}% ${r>1?Math.floor(j/C)/(r-1)*100:0}%`};
+const bg=(h,j)=>{const n=h.p.length,c=Math.min(C,n),r=Math.ceil(n/C);return `background-image:url(t/${h.i}.webp?v=2);background-size:${c*100}% ${r*100}%;background-position:${c>1?j%C/(c-1)*100:0}% ${r>1?Math.floor(j/C)/(r-1)*100:0}%`};
 const lab=p=>p.r||({Facade:'Facade','Other exterior':'Exterior',Aerial:'From the air','Outdoor living':'Outdoors',Detail:'Detail',Drawing:'Drawing','Magazine page':'Magazine page'})[p.v];
 const src=k=>`p/${k}.webp`,sub=h=>h.s?h.sub:'Style to be confirmed',plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const cardHTML=h=>`<a class="card" href="#home-${h.id}" data-id="${h.id}"><span class="shot"><img src="c/${h.i}.webp" alt="${esc(h.t)}" loading="lazy" width="560" height="420"><i hidden></i></span><b>${esc(h.t)}</b><small>${esc(sub(h))}</small></a>`;
@@ -114,7 +114,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-sk
  if(d.mode)mode=d.mode;else if('clear' in d)clear();else if(d.k){F[d.k].has(d.x)?F[d.k].delete(d.x):F[d.k].add(d.x)}else return;
  paint();const y=$('.port').getBoundingClientRect().top;if(y<0&&!$('.side').classList.contains('open'))scrollBy({top:y,behavior:'instant'})});
 // Fetch a home's thumbnails as soon as the pointer reaches its card, and the rest when idle
-const warm=i=>{new Image().src=`t/${i}.webp`};document.addEventListener('pointerover',e=>{const a=e.target.closest?.('.card');if(a){const h=by[a.dataset.id];warm(h.i);new Image().src=src(h.p[0][0])}});
-addEventListener('load',()=>{let i=0;const next=()=>{if(i++>=H.length)return;const m=new Image;m.onload=m.onerror=next;m.src=`t/${i}.webp`};setTimeout(()=>{next();next();next()},1200)});
+const warm=i=>{new Image().src=`t/${i}.webp?v=2`};document.addEventListener('pointerover',e=>{const a=e.target.closest?.('.card');if(a){const h=by[a.dataset.id];warm(h.i);new Image().src=src(h.p[0][0])}});
+addEventListener('load',()=>{let i=0;const next=()=>{if(i++>=H.length)return;const m=new Image;m.onload=m.onerror=next;m.src=`t/${i}.webp?v=2`};setTimeout(()=>{next();next();next()},1200)});
 addEventListener('hashchange',route);route();
 }
