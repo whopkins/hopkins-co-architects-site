@@ -677,7 +677,12 @@ ${
       ],
     ],
   ];
-  const spread = (n) => `book/pages-${String(2 * n - 2).padStart(3, '0')}-${String(2 * n - 1).padStart(3, '0')}.webp`;
+  // Each pair of pages comes in two sizes, and the browser picks the one its screen needs
+  const spread = (img, n) => {
+    const file = `pages-${String(2 * n - 2).padStart(3, '0')}-${String(2 * n - 1).padStart(3, '0')}.webp`;
+    img.sizes = 'min(88vw, 1150px)';
+    img.srcset = `generated/small-book/${file} 1400w, book/${file} 2400w`;
+  };
   const SP = Array.from({ length: 153 }, (_, i) => i + 1).filter((n) => ![3, 7, 150].includes(n));
   function book(pg) {
     main.innerHTML = `<div class="wrap book"><div class="ttl" style="padding-top:12px"><h1>Creating Your Architectural Style</h1><span>George D. Hopkins, Jr., Ph.D., Architect</span></div><div class="spread"><img id="sp" alt="" width="1600" height="796"><button class="arr" id="prev" aria-label="Previous pages">‹</button><button class="arr" id="next" aria-label="Next pages">›</button></div><p class="cap" style="padding-top:8px" aria-live="polite"></p><div class="toc">${TOC.map(([t, a]) => `<section><h3>${t}</h3>${a.map(([x, n]) => `<button data-pg="${n}">${x}</button>`).join('')}</section>`).join('')}</div></div>`;
@@ -685,12 +690,12 @@ ${
     const to = (x) => {
       i = Math.max(0, Math.min(SP.length - 1, x));
       const n = SP[i];
-      $('#sp').src = spread(n);
+      spread($('#sp'), n);
       $('#sp').alt = n === 1 ? 'Opening Page' : `Pages ${2 * n - 2} and ${2 * n - 1}`;
       $('.cap').textContent =
         n === 1 ? 'Opening Page' : n === 153 ? 'Acknowledgements' : `Pages ${2 * n - 2} and ${2 * n - 1}`;
       [1, -1, 2].forEach((d) => {
-        if (SP[i + d]) new Image().src = spread(SP[i + d]);
+        if (SP[i + d]) spread(new Image(), SP[i + d]);
       });
     };
     const page = (n) => to(SP.indexOf(Math.floor(n / 2) + 1));

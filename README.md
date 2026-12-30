@@ -21,7 +21,7 @@ Photos also carry hidden data, such as where they were taken. The site removes i
 | [`book`](book) | The pages of *Creating Your Architectural Style* |
 | [`images`](images) | The logo, the book cover and the Firm page pictures |
 | [`code`](code) | How the site looks and works |
-| [`generated`](generated) | Small copies of the photos, made automatically. Never edit these. |
+| [`generated`](generated) | Small copies of the photos and book pages, made automatically. Never edit these. |
 | [`tools`](tools) | The program that resizes photos and checks for mistakes |
 
 ## Add a home

@@ -10,7 +10,7 @@ What it does:
   2. Tidies new photos: resizes them, saves them as numbered .webp files and removes hidden
      camera data such as the location. The large upload is replaced by the tidy copy.
   3. Lists photos that were added to a home's folder, and drops ones that were deleted.
-  4. Makes generated/ (small photos, thumbnails, covers and site-data.js), only where needed,
+  4. Makes generated/ (small photos and book pages, thumbnails, covers and site-data.js), only where needed,
      and the list of homes in homes/README.md.
 
 Use --check to look for mistakes without changing anything.
@@ -26,6 +26,7 @@ HOMES, CONTENT, OUT = ROOT / "homes", ROOT / "content", ROOT / "generated"
 CHECK = "--check" in sys.argv
 
 MAX_HEIGHT, MAX_WIDTH = 1200, 2000   # largest photo kept, in pixels
+BOOK_WIDTH = 1400  # the smaller copy of each book page, for phones and ordinary screens
 SMALL_HEIGHT = 600                   # quick version shown first
 THUMB, THUMB_COLUMNS = (360, 270), 8 # thumbnails are packed into one picture per home
 PAPER = "#fffcee"
@@ -260,6 +261,11 @@ class Maker:
         self.path.write_text(json.dumps({"next_photo_id": next_id, "files": dict(sorted(self.files.items()))}, indent=1) + "\n")
 
 
+def small_page(page, target):
+    im = Image.open(page).convert("RGB")
+    im.resize((BOOK_WIDTH, round(im.height * BOOK_WIDTH / im.width)), Image.LANCZOS).save(target, quality=80, method=4)
+
+
 def build_home(maker, folder, home):
     slug, photos_dir = folder.name, folder / "photos"
     entries, marks = [], []
@@ -381,6 +387,8 @@ def main():
     text = ("// Made by tools/update_site.py from homes/ and content/. Changes made here are overwritten.\nwindow.SITE="
             + json.dumps(site, ensure_ascii=False, separators=(",", ":")) + ";\n")
     (OUT / "site-data.js").write_text(text, encoding="utf-8")
+    for page in sorted((ROOT / "book").glob("*.webp")):
+        maker.make(OUT / "small-book" / page.name, short_hash(page.read_bytes()), lambda t, page=page: small_page(page, t))
     maker.finish(next_id)
     # A list of the homes, which GitHub shows when someone opens the homes folder
     rows = "".join(f"| {h['title']} | {h['style'] or 'Not set yet'} | {', '.join(h['setting']) or 'Not set yet'} | {len(h['photos'])} | [{n}]({n}) |\n"
