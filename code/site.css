@@ -205,8 +205,12 @@ main:focus {
   font:
     italic clamp(23px, 2.6vw, 33px)/1.4 Cardo,
     serif;
-  max-width: 28em;
+  max-width: 48em;
   margin: 0 auto 10px;
+  text-wrap: balance;
+}
+.say.short p {
+  max-width: none;
 }
 .say cite {
   font-style: normal;
@@ -307,7 +311,6 @@ a:hover > .shot::after {
   padding-block: clamp(32px, 5vw, 60px);
 }
 .band p {
-  max-width: 58ch;
   margin-top: 14px;
 }
 .btn {
@@ -447,7 +450,6 @@ a:hover > .shot::after {
 }
 .about p {
   margin: 0;
-  max-width: 78ch;
 }
 .about q {
   font:
@@ -687,9 +689,6 @@ a.sty:hover {
 }
 .info.solo {
   grid-template-columns: 1fr;
-}
-.note p {
-  max-width: 68ch;
 }
 .note .from {
   color: var(--soft);
@@ -1222,10 +1221,6 @@ textarea::placeholder {
 .row h2 {
   margin-bottom: 12px;
 }
-.row p,
-.row li {
-  max-width: 70ch;
-}
 .row ul {
   padding-left: 1.1em;
   margin: 0;
@@ -1300,9 +1295,6 @@ textarea::placeholder {
 }
 .band.end .wrap {
   display: block;
-}
-.band.end p {
-  max-width: none;
 }
 .together ol {
   display: grid;
