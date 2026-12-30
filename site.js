@@ -10,10 +10,10 @@ const F={s:new Set,r:new Set,e:new Set,v:new Set};let mode='homes',list=H,open={
 const GROUPS=[['s','Style',NAMES,p=>[p.h.s]],['r','Room',['Kitchen','Great room','Dining room','Entry and hall','Library or study','Bedroom','Bathroom','Bar','Wine cellar','Home theater','Gym'],p=>[p.r]],['e','Design element',Object.keys(PG).filter(k=>P.some(p=>p.e.includes(k))),p=>p.e],['v','View',Object.keys(VIEW),p=>[p.v]]];
 const GET=Object.fromEntries(GROUPS.map(g=>[g[0],g[3]]));
 const hit=(p,skip)=>GROUPS.every(([k])=>k===skip||!F[k].size||GET[k](p).some(x=>F[k].has(x)));
-const bg=(h,j)=>{const n=h.p.length,c=Math.min(C,n),r=Math.ceil(n/C);return `background-image:url(t/${h.i}.webp?v=3);background-size:${c*100}% ${r*100}%;background-position:${c>1?j%C/(c-1)*100:0}% ${r>1?Math.floor(j/C)/(r-1)*100:0}%`};
+const bg=(h,j)=>{const n=h.p.length,c=Math.min(C,n),r=Math.ceil(n/C);return `background-image:url(t/${h.i}.webp?v=4);background-size:${c*100}% ${r*100}%;background-position:${c>1?j%C/(c-1)*100:0}% ${r>1?Math.floor(j/C)/(r-1)*100:0}%`};
 const lab=p=>p.r||({Facade:'Facade','Other exterior':'Exterior',Aerial:'From the air','Outdoor living':'Outdoors',Detail:'Detail',Drawing:'Drawing','Magazine page':'Magazine page'})[p.v];
-const src=k=>`p/${k}.webp?v=3`,large=k=>`h/${k}.webp`,best=p=>p[5]?large(p[0]):src(p[0]),sub=h=>h.s?h.sub:'Style to be confirmed',plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-const cardHTML=h=>`<a class="card" href="#home-${h.id}" data-id="${h.id}"><span class="shot"><img src="c/${h.i}.webp?v=3" alt="${esc(h.t)}" loading="lazy" width="560" height="420"><i hidden></i></span><b>${esc(h.t)}</b><small>${esc(sub(h))}</small></a>`;
+const src=k=>`p/${k}.webp?v=4`,large=k=>`h/${k}.webp`,best=p=>p[5]?large(p[0]):src(p[0]),sub=h=>h.s?h.sub:'Style to be confirmed',plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const cardHTML=h=>`<a class="card" href="#home-${h.id}" data-id="${h.id}"><span class="shot"><img src="c/${h.i}.webp?v=4" alt="${esc(h.t)}" loading="lazy" width="560" height="420"><i hidden></i></span><b>${esc(h.t)}</b><small>${esc(sub(h))}</small></a>`;
 
 function start(){
  const S=[['french-manor-house',0],['neoclassical-plantation',2],['contemporary-french-style-home',0],['southern-lakefront-home',2],['riverfront-italian-villa',0]].map(([i,j])=>[by[i],best(by[i].p[j])]);
@@ -22,7 +22,7 @@ function start(){
  const find=(h,x)=>by[h].p.filter(p=>p[2]===x||p[3].includes(x)).sort((a,b)=>(b[1]===(x==='Porches and verandas'?'Outdoor living':'Interior'))-(a[1]===(x==='Porches and verandas'?'Outdoor living':'Interior')))[0];
  main.innerHTML=`<h1 class="skip">The Hopkins Company Architects</h1><div class="hero">${S.map(([h,u],n)=>`<a href="#home-${h.id}" class="${n?'':'on'}" ${n?'tabindex="-1"':''}><img src="${u}" alt="${esc(h.t)}" ${n?'loading="lazy"':'fetchpriority="high"'}><span>${esc(h.t)}<small>${esc(sub(h))}</small></span></a>`).join('')}<div class="dots">${S.map(([h],n)=>`<button data-dot="${n}" aria-pressed="${!n}" aria-label="Show ${esc(h.t)}"><i></i></button>`).join('')}</div></div>
 <section class="say wrap"><p>“Every home that we create will be an individual architectural expression of our Clients’ aesthetic preferences.”</p><cite>George Hopkins, Jr.</cite></section>
-<section class="sec wrap wide"><h2>Browse by style</h2><div class="styles">${T.map(([s,i])=>`<a href="#style-${slug(s)}"><span class="shot"><img src="c/${by[i].i}.webp?v=3" alt="" loading="lazy"></span><b>${s}</b><small>${plural(H.filter(h=>h.s===s).length,'home')}</small></a>`).join('')}</div></section>
+<section class="sec wrap wide"><h2>Browse by style</h2><div class="styles">${T.map(([s,i])=>`<a href="#style-${slug(s)}"><span class="shot"><img src="c/${by[i].i}.webp?v=4" alt="" loading="lazy"></span><b>${s}</b><small>${plural(H.filter(h=>h.s===s).length,'home')}</small></a>`).join('')}</div></section>
 <section class="sec wrap wide"><h2>Look closer</h2><div class="rooms">${R.map(([x,h,n])=>`<a href="#photos-${slug(x)}"><img src="${best(find(h,x))}" alt="" loading="lazy"><span>${n}</span></a>`).join('')}</div></section>
 <section class="band"><div class="wrap wide"><img src="i/cover.webp" alt="Cover of Creating Your Architectural Style" width="424" height="424" loading="lazy"><div><h2>Creating Your Architectural Style</h2><p>George Hopkins’ book explains how to plan a fine home, how to recognize each architectural style, and how rooms and details come together.</p><a class="btn" href="#book">Look inside the book</a></div></div></section>`;
  const A=[...main.querySelectorAll('.hero a')],D=[...main.querySelectorAll('.dots button')];let n=0,t;
@@ -118,7 +118,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-sk
  if(d.mode)mode=d.mode;else if('clear' in d)clear();else if(d.k){F[d.k].has(d.x)?F[d.k].delete(d.x):F[d.k].add(d.x)}else return;
  paint();const y=$('.port').getBoundingClientRect().top;if(y<0&&!$('.side').classList.contains('open'))scrollBy({top:y,behavior:'instant'})});
 // Fetch a home's thumbnails as soon as the pointer reaches its card, and the rest when idle
-const warm=i=>{new Image().src=`t/${i}.webp?v=3`};document.addEventListener('pointerover',e=>{const a=e.target.closest?.('.card');if(a){const h=by[a.dataset.id];warm(h.i);new Image().src=src(h.p[0][0])}});
-addEventListener('load',()=>{let i=0;const next=()=>{if(i++>=H.length)return;const m=new Image;m.onload=m.onerror=next;m.src=`t/${i}.webp?v=3`};setTimeout(()=>{next();next();next()},1200)});
+const warm=i=>{new Image().src=`t/${i}.webp?v=4`};document.addEventListener('pointerover',e=>{const a=e.target.closest?.('.card');if(a){const h=by[a.dataset.id];warm(h.i);new Image().src=src(h.p[0][0])}});
+addEventListener('load',()=>{let i=0;const next=()=>{if(i++>=H.length)return;const m=new Image;m.onload=m.onerror=next;m.src=`t/${i}.webp?v=4`};setTimeout(()=>{next();next();next()},1200)});
 addEventListener('hashchange',route);route();
 }
