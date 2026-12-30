@@ -60,12 +60,13 @@ function home(id,at){
  if(!list.includes(h))list=H;const n=list.indexOf(h),L=list.length,pv=list[(n-1+L)%L],nx=list[(n+1)%L],N=h.p.length;
  const tags=new Map;h.p.forEach((p,j)=>[p[1]==='Facade'?'Facade':'',p[2],...p[3]].filter(Boolean).forEach(x=>tags.has(x)||tags.set(x,j)));
  const more=H.filter(x=>x.s===h.s&&x!==h),near=h.s?[...more,...more].slice(H.filter(x=>x.s===h.s).indexOf(h)%Math.max(1,more.length)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,5):[];
- main.innerHTML=`<div class="wrap wide"><div class="bar"><a href="#portfolio">${L<H.length?`Back to ${plural(L,'home')}`:'All homes'}</a>${L>1?`<div><a href="#home-${pv.id}">Previous home</a><a href="#home-${nx.id}">Next home</a></div>`:''}</div>
-<div class="ttl"><h1>${esc(h.t)}</h1>${h.s?`<a href="#style-${slug(h.s)}">${esc(h.sub)}</a>`:'<span>Style to be confirmed</span>'}</div>
+ main.innerHTML=`<div class="wrap wide"><a class="back" href="#portfolio"><span aria-hidden="true">←</span> ${L<H.length?`Back to ${plural(L,'home')}`:'Portfolio'}</a>
+<div class="ttl top-ttl"><div>${h.s?`<a class="sty" href="#style-${slug(h.s)}" title="See every home in this style">${esc(h.sub)}</a>`:'<span class="sty">Style to be confirmed</span>'}<h1>${esc(h.t)}</h1></div>${L>1?`<nav class="flip" aria-label="Browse homes"><a href="#home-${pv.id}" data-id="${pv.id}" aria-label="Previous home, ${esc(pv.t)}" title="${esc(pv.t)}">←</a><span>${n+1} of ${L}</span><a href="#home-${nx.id}" data-id="${nx.id}" aria-label="Next home, ${esc(nx.t)}" title="${esc(nx.t)}">→</a></nav>`:''}</div>
 <div class="view${N>1?'':' one'}"><div class="stage"><img alt="" id="big" draggable="false">${N>1?'<button class="arr" id="prev" aria-label="Previous photo">‹</button><button class="arr" id="next" aria-label="Next photo">›</button>':''}</div>
 <div class="tiles" style="--n:${N<=10?2:N<=24?3:N<=40?4:5};--nw:${Math.max(2,Math.min(6,Math.ceil(Math.sqrt(N*.81))))}">${N>1?h.p.map((p,j)=>`<button data-j="${j}" style="${bg(h,j)}" aria-label="Photo ${j+1}, ${esc(lab({v:p[1],r:p[2]}))}" title="${esc(lab({v:p[1],r:p[2]}))}"></button>`).join(''):''}</div><p class="cap" aria-live="polite"></p></div>
 <div class="info${h.note?'':' solo'}">${h.note?`<section class="note"><h2>From the architect</h2><p>${esc(h.note)}</p><img src="i/sign.png" alt="Signed, George Hopkins" width="200"></section>`:''}<section><h2>Find in this home</h2><div class="jump">${[...tags].map(([x,j])=>`<button data-j="${j}">${esc(x)}</button>`).join('')}</div></section></div>
-${near.length?`<section class="sec"><h2>More ${esc(h.s)}${h.s==='Other buildings'?'':' homes'}</h2><div class="cards near">${near.map(cardHTML).join('')}</div></section>`:''}</div>`;
+${near.length?`<section class="sec"><h2>More ${esc(h.s)}${h.s==='Other buildings'?'':' homes'}</h2><div class="cards near">${near.map(cardHTML).join('')}</div></section>`:''}
+${L>1?`<nav class="nb" aria-label="Previous and next home">${[[pv,'Previous'],[nx,'Next']].map(([x,w])=>`<a href="#home-${x.id}" data-id="${x.id}"><img src="c/${x.i}.webp?v=4" alt="" loading="lazy" width="600" height="450"><span><small>${w}</small><b>${esc(x.t)}</b></span></a>`).join('')}</nav>`:''}</div>`;
  const big=$('#big'),T=[...main.querySelectorAll('.tiles button')];let j=Math.min(N-1,Math.max(0,at-1));const keep=[];
  const got=new Set,need=()=>big.clientHeight*Math.min(devicePixelRatio||1,2)>640;
  const paint=p=>{const H=p[5]||600,W=Math.round(p[4]*H/600);big.width=W;big.height=H;big.style.setProperty('--ar',p[4]/600);big.style.setProperty('--w',W+'px');
@@ -118,7 +119,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-sk
  if(d.mode)mode=d.mode;else if('clear' in d)clear();else if(d.k){F[d.k].has(d.x)?F[d.k].delete(d.x):F[d.k].add(d.x)}else return;
  paint();const y=$('.port').getBoundingClientRect().top;if(y<0&&!$('.side').classList.contains('open'))scrollBy({top:y,behavior:'instant'})});
 // Fetch a home's thumbnails as soon as the pointer reaches its card, and the rest when idle
-const warm=i=>{new Image().src=`t/${i}.webp?v=4`};document.addEventListener('pointerover',e=>{const a=e.target.closest?.('.card');if(a){const h=by[a.dataset.id];warm(h.i);new Image().src=src(h.p[0][0])}});
+const warm=i=>{new Image().src=`t/${i}.webp?v=4`};document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[data-id]');if(a){const h=by[a.dataset.id];warm(h.i);new Image().src=src(h.p[0][0])}});
 addEventListener('load',()=>{let i=0;const next=()=>{if(i++>=H.length)return;const m=new Image;m.onload=m.onerror=next;m.src=`t/${i}.webp?v=4`};setTimeout(()=>{next();next();next()},1200)});
 addEventListener('hashchange',route);route();
 }
