@@ -31,6 +31,7 @@ photos:
   details:
   - Staircases
   - Fireplaces and Chimneys
+  tile_position: 100
   id: 386
 - file: 05.webp
   shows: Interior

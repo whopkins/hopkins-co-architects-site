@@ -73,6 +73,7 @@ photos:
   details:
   - Staircases
   - Windows
+  tile_position: 66
   id: 487
 - file: 14.webp
   shows: Interior

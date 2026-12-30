@@ -27,6 +27,7 @@ photos:
   details:
   - Staircases
   - Doors
+  tile_position: 100
   id: 255
 - file: 05.webp
   shows: Interior

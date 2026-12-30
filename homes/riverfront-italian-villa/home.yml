@@ -71,6 +71,7 @@ photos:
   details:
   - Staircases
   - Ironwork
+  tile_position: 58
   id: 377
 - file: 12.webp
   shows: Interior

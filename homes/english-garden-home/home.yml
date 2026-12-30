@@ -29,6 +29,7 @@ photos:
   room: Entry and Hall
   details:
   - Staircases
+  tile_position: 75
   id: 226
 - file: 05.webp
   shows: Interior

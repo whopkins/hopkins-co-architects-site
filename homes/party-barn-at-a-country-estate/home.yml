@@ -66,6 +66,7 @@ photos:
   room: Bar
   details:
   - Staircases
+  tile_position: 100
   id: 304
 - file: 12.webp
   shows: Interior

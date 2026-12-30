@@ -54,6 +54,7 @@ photos:
   room: Great Room
   details:
   - Staircases
+  tile_position: 100
   id: 351
 - file: 10.webp
   shows: Interior

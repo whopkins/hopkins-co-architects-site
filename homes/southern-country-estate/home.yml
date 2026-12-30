@@ -24,6 +24,7 @@ photos:
   details:
   - Doors
   - Staircases
+  tile_position: 60
   id: 552
 - file: 04.webp
   shows: Interior
@@ -37,6 +38,7 @@ photos:
   details:
   - Porches and Verandas
   - Staircases
+  tile_position: 87
   id: 554
 - file: 06.webp
   shows: Facade

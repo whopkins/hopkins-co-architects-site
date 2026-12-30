@@ -131,6 +131,7 @@ photos:
   room: Entry and Hall
   details:
   - Staircases
+  tile_position: 100
   id: 96
 - file: 25.webp
   shows: Interior

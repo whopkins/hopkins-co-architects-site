@@ -156,6 +156,8 @@
   };
   const cover = (h) => `generated/covers/${h.id}.webp?v=${h.v}`,
     thumbs = (h) => `generated/thumbnails/${h.id}.webp?v=${h.v}`;
+  // The part of a photo to keep when a frame crops it
+  const keep = (p) => (p[7] === undefined ? '' : `object-position:${p[7]}% ${p[7]}%`);
   const best = (p) => (p[5] ? large(p[0]) : src(p[0])),
     sub = (h) => (h.s ? h.sub : 'Style to Be Confirmed'),
     plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -230,7 +232,7 @@
           `<a href="#setting-${slug(s)}"><span class="shot"><img src="${cover(by[i])}" alt="" loading="lazy"></span><b>${s}</b><small>${plural(H.filter((h) => h.w.includes(s)).length, 'Home')}</small></a>`,
       )
       .join('')}</div></section>
-<section class="sec wrap wide"><h2>Look Closer</h2><div class="rooms">${R.map(([x, h, n]) => `<a href="#photos-${slug(x)}"><img src="${best(find(h, x))}" alt="" loading="lazy"><span>${n}</span></a>`).join('')}</div></section>
+<section class="sec wrap wide"><h2>Look Closer</h2><div class="rooms">${R.map(([x, h, n]) => `<a href="#photos-${slug(x)}"><img src="${best(find(h, x))}" style="${keep(find(h, x))}" alt="" loading="lazy"><span>${n}</span></a>`).join('')}</div></section>
 <section class="sec wrap wide together"><h2>${esc(PLAN.title)}</h2><ol>${PLAN.steps.map((x) => `<li>${esc(x.title)}</li>`).join('')}</ol><a class="btn" href="#planning">See the Six Steps</a></section>
 <section class="band"><div class="wrap wide"><img src="images/book-cover.webp" alt="Cover of Creating Your Architectural Style" width="424" height="424" loading="lazy"><div><h2>Creating Your Architectural Style</h2><p>George Hopkins’ book explains how to plan a fine home, how to recognize each architectural style, and how rooms and details come together.</p><a class="btn" href="#book">Look Inside the Book</a></div></div></section>`;
     turning(DR);
@@ -632,7 +634,7 @@ ${
       .map((x, i) => {
         const h = by[x.home],
           p = h.p.find((q) => q[6] === x.photo);
-        return `<li><a class="pic" href="#${p ? `home-${h.id}--${h.p.indexOf(p) + 1}` : `drawing-${h.id}`}"><img src="${p ? best(p) : pair(h, 'drawing')}" alt="" ${i ? 'loading="lazy"' : ''}><small>${p ? '' : 'Drawing of '}${esc(h.t)}</small></a><div><b>${i + 1}</b><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p><blockquote>“${esc(x.quote)}”<cite><a href="#book-${x.book_page}">George Hopkins, page ${x.book_page} of the book</a></cite></blockquote></div></li>`;
+        return `<li><a class="pic" href="#${p ? `home-${h.id}--${h.p.indexOf(p) + 1}` : `drawing-${h.id}`}"><img src="${p ? best(p) : pair(h, 'drawing')}" style="${p ? keep(p) : ''}" alt="" ${i ? 'loading="lazy"' : ''}><small>${p ? '' : 'Drawing of '}${esc(h.t)}</small></a><div><b>${i + 1}</b><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p><blockquote>“${esc(x.quote)}”<cite><a href="#book-${x.book_page}">George Hopkins, page ${x.book_page} of the book</a></cite></blockquote></div></li>`;
       })
       .join(
         '',

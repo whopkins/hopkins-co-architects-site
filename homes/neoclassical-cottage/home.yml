@@ -47,6 +47,7 @@ photos:
   shows: Detail
   details:
   - Staircases
+  tile_position: 88
   id: 7
 - file: 08.webp
   shows: Detail

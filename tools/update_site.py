@@ -32,7 +32,7 @@ THUMB, THUMB_COLUMNS = (360, 270), 8 # thumbnails are packed into one picture pe
 PAPER = "#fffcee"
 PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 HOME_KEYS = {"title", "style", "label", "setting", "cover", "note", "note_from_pages", "book_pages", "drawing", "photos"}
-PHOTO_KEYS = {"file", "shows", "room", "details", "id"}
+PHOTO_KEYS = {"file", "shows", "room", "details", "id", "tile_position"}
 
 problems, news = [], []
 
@@ -84,7 +84,7 @@ def home_text(home):
     if home.get("note"):
         top["note"] = Block(home["note"].strip() + "\n")
     pages = "".join(f"{k}: [{', '.join(map(str, home[k]))}]\n" for k in ("note_from_pages", "book_pages") if home.get(k))
-    photos = [{k: p[k] for k in ("file", "shows", "room", "details", "id") if p.get(k)} for p in home["photos"]]
+    photos = [{k: p[k] for k in ("file", "shows", "room", "details", "tile_position", "id") if p.get(k) not in (None, "", [])} for p in home["photos"]]
     dump = lambda x: yaml.safe_dump(x, sort_keys=False, allow_unicode=True, width=10**6)
     return dump(top) + pages + "\n# The photos, in the order the site shows them. README.md explains each line.\n" + dump({"photos": photos})
 
@@ -238,6 +238,9 @@ def load_home(folder, words):
         check_words(spot, '"shows" value', [p["shows"]] if p.get("shows") else [], words["shows"])
         check_words(spot, "room", [p["room"]] if p.get("room") else [], words["rooms"])
         check_words(spot, "detail", p["details"], words["details"])
+        at = p.get("tile_position")
+        if at is not None and (not isinstance(at, (int, float)) or not 0 <= at <= 100):
+            problems.append(f"{spot}: tile_position should be a number from 0 to 100.")
         photos.append(p)
     home["photos"] = photos
     return home
@@ -286,12 +289,13 @@ def build_home(maker, folder, home):
             w, h = im.size
         width = round(w * SMALL_HEIGHT / h)
         mark = short_hash(data)
-        marks.append(mark + ("d" if p.get("shows") == "Drawing" else ""))
+        at = p.get("tile_position")
+        marks.append(mark + ("d" if p.get("shows") == "Drawing" else "") + ("" if at is None else f"@{at}"))
         large = h if h > SMALL_HEIGHT + 40 else 0
         if large:
             maker.make(OUT / "small-photos" / slug / p["file"], mark, lambda t, path=path, width=width:
                        Image.open(path).convert("RGB").resize((width, SMALL_HEIGHT), Image.LANCZOS).save(t, quality=80, method=4))
-        entries.append([p["id"], p.get("shows", ""), p.get("room", ""), p["details"], width, large, p["file"]])
+        entries.append([p["id"], p.get("shows", ""), p.get("room", ""), p["details"], width, large, p["file"]] + ([] if at is None else [at]))
 
     def thumbnails(target):
         tw, th = THUMB
@@ -299,8 +303,11 @@ def build_home(maker, folder, home):
         sheet = Image.new("RGB", (tw * min(THUMB_COLUMNS, n), th * -(-n // THUMB_COLUMNS)), PAPER)
         for j, p in enumerate(home["photos"]):
             im = Image.open(photos_dir / p["file"]).convert("RGB")
+            # tile_position says which part of a tall photo (top to bottom) or a wide one (left to right) the tile keeps
+            at = p.get("tile_position")
+            middle = (.5, .45) if at is None else (at / 100, at / 100)
             im = (ImageOps.contain(im, THUMB, Image.LANCZOS) if p.get("shows") == "Drawing"
-                  else ImageOps.fit(im, THUMB, Image.LANCZOS, centering=(.5, .45)))
+                  else ImageOps.fit(im, THUMB, Image.LANCZOS, centering=middle))
             sheet.paste(im, (j % THUMB_COLUMNS * tw + (tw - im.width) // 2, j // THUMB_COLUMNS * th + (th - im.height) // 2))
         sheet.save(target, quality=70, method=4)
 

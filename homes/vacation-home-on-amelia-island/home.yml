@@ -21,6 +21,7 @@ photos:
   details:
   - Porches and Verandas
   - Staircases
+  tile_position: 84
   id: 424
 - file: 03.webp
   shows: Outdoor Living

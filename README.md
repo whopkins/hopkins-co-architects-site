@@ -69,6 +69,7 @@ What each line means:
 | `note_from_pages` | Book pages the note is quoted from. The site then names the pages instead of showing the signature. |
 | `book_pages` | Pages of *Creating Your Architectural Style* that show this home, such as `[28, 63]` |
 | `shows`, `room`, `details` | Words from [`content/photo-labels.yml`](content/photo-labels.yml). Leave out any that don't apply. |
+| `tile_position` | Which part of the photo its small tile shows, if the middle isn't best: 0 is the top of a tall photo (or the left of a wide one), 100 the bottom (or the right). Used to show staircases down to the floor. |
 | `id` | The photo's permanent number, added automatically. Don't change it, because saved design files use it. |
 
 New homes appear last. To move one, change the order of the lines in [`content/home-order.yml`](content/home-order.yml).
