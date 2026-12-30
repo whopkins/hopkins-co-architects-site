@@ -64,8 +64,13 @@
       const on = saved.has(+b.dataset.save),
         m = b.classList.contains('mini');
       b.setAttribute('aria-pressed', on);
-      b.textContent = m ? (on ? '✓' : '+') : on ? '✓ Saved' : '+ Save Photo';
-      const t = on ? 'Remove from my design file' : 'Save to my design file';
+      // Smaller screens leave out "Personal" so the button fits
+      b.innerHTML = m
+        ? on
+          ? '✓'
+          : '+'
+        : `${on ? '✓ In' : '+ Save to'} <span class="more">Personal </span>Design File`;
+      const t = on ? 'Remove from Personal Design File' : 'Save to Personal Design File';
       b.title = t;
       if (m) b.setAttribute('aria-label', t);
     });
@@ -77,6 +82,29 @@
     saved.has(k) ? saved.delete(k) : saved.add(k);
     store('hopkins-file', [...saved].join('.'));
     marks();
+    if (saved.has(k)) firstSave();
+  };
+  // The first time a visitor saves a photo, say where it went
+  const tip = $('#tip');
+  let told = store('hopkins-tip'),
+    hide;
+  const firstSave = () => {
+    if (told) return;
+    told = '1';
+    store('hopkins-tip', told);
+    tip.innerHTML = `<p>Saved to your Personal Design File. When you’re ready, you can send all your photos to the firm.</p>${$('.full') ? '' : '<a href="#file">See It</a>'}<button aria-label="Close">×</button>`;
+    $('.full')?.append(tip);
+    tip.inert = false;
+    tip.classList.add('on');
+    hide = setTimeout(closeTip, 12000);
+  };
+  const closeTip = () => {
+    clearTimeout(hide);
+    tip.classList.remove('on');
+    tip.innerHTML = '';
+  };
+  tip.onclick = (e) => {
+    if (e.target.closest('a,button')) setTimeout(closeTip);
   };
   // Drawing and photo of the same house, with a line to drag between them
   const compare = (h) =>
@@ -295,7 +323,7 @@
             .filter((x, i, a) => a.indexOf(x) === i)
             .slice(0, 5)
         : [];
-    main.innerHTML = `<div class="wrap wide"><a class="back" href="#${from || 'portfolio'}"><span aria-hidden="true">←</span> ${from ? 'My Design File' : mode === 'photos' && list !== H && shown < P.length ? `Back to ${plural(shown, 'Photo')}` : L < H.length ? `Back to ${plural(L, 'Home')}` : 'Portfolio'}</a>
+    main.innerHTML = `<div class="wrap wide"><a class="back" href="#${from || 'portfolio'}"><span aria-hidden="true">←</span> ${from ? 'Personal Design File' : mode === 'photos' && list !== H && shown < P.length ? `Back to ${plural(shown, 'Photo')}` : L < H.length ? `Back to ${plural(L, 'Home')}` : 'Portfolio'}</a>
 <div class="ttl top-ttl"><div><div class="tags">${h.s ? `<a class="sty" href="#style-${slug(h.s)}" title="See every home in this style">${esc(h.sub)}</a>` : '<span class="sty">Style to be confirmed</span>'}${h.w.map((x) => `<a class="sty" href="#setting-${slug(x)}" title="See every home ${x.toLowerCase()}">${x}</a>`).join('')}</div><h1>${esc(h.t)}</h1></div>${L > 1 ? `<nav class="flip" aria-label="Browse homes"><a href="#home-${pv.id}" data-id="${pv.id}" aria-label="Previous home, ${esc(pv.t)}" title="${esc(pv.t)}">←</a><span>${n + 1} of ${L}</span><a href="#home-${nx.id}" data-id="${nx.id}" aria-label="Next home, ${esc(nx.t)}" title="${esc(nx.t)}">→</a></nav>` : ''}</div>
 <div class="view${N > 1 ? '' : ' one'}"><div class="stage"><img alt="" id="big" draggable="false">${N > 1 ? '<button class="arr" id="prev" aria-label="Previous photo">‹</button><button class="arr" id="next" aria-label="Next photo">›</button>' : ''}</div>
 <div class="tiles">${N > 1 ? h.p.map((p, j) => `<button data-j="${j}" style="${bg(h, j)}" aria-label="Photo ${j + 1}, ${esc(lab({ v: p[1], r: p[2] }))}" title="${esc(lab({ v: p[1], r: p[2] }))}"></button>`).join('') : ''}</div><div class="under"><p class="cap" aria-live="polite"></p><p class="see"></p><span class="acts">${saveBtn(0)}<button id="full">Full Screen</button></span></div></div>
@@ -556,7 +584,7 @@ ${
   }
   $('#foot').innerHTML =
     CONTACT.offices.map((o) => `<div><b>${esc(o.name)}</b>${lines(o)}<br>${tel(o)}</div>`).join('') +
-    `<div><b>Write to Us</b>${mailLink}<br><a href="#file">My Design File</a></div><div><b>Follow</b>${CONTACT.follow.map((x) => `<a href="${esc(x.link)}">${esc(x.name)}</a>`).join('<br>')}</div>`;
+    `<div><b>Write to Us</b>${mailLink}<br><a href="#file">Personal Design File</a></div><div><b>Follow</b>${CONTACT.follow.map((x) => `<a href="${esc(x.link)}">${esc(x.name)}</a>`).join('<br>')}</div>`;
   // The book: spread n holds pages 2n-2 and 2n-1. Unfinished pages in the scan are left out.
   const TOC = [
     [
@@ -695,10 +723,10 @@ ${
     const quote =
       '<p class="lead">“It is never too soon to start a design file, even if you are just beginning to think about building a new home.” <a href="#book-33">George Hopkins, page 33 of the book</a></p>';
     if (!n) {
-      main.innerHTML = `<div class="wrap filepage"><h1>My Design File</h1>${quote}<p>Save the photos you love as you look around, then send them to the firm in one step. Every photo has a Save button.</p><p class="links"><a class="btn" href="#photos-staircases">Staircases</a><a class="btn" href="#photos-kitchen">Kitchens</a><a class="btn" href="#photos-porches-and-verandas">Porches</a><a class="btn" href="#portfolio">All Homes</a></p></div>`;
+      main.innerHTML = `<div class="wrap filepage"><h1>Personal Design File</h1>${quote}<p>This is your own collection of photos from this site. Press “Save to Personal Design File” under a photo you love, or the + on a small one. Your photos gather here, and you can send them all to the firm with a note.</p><p class="links"><a class="btn" href="#photos-staircases">Staircases</a><a class="btn" href="#photos-kitchen">Kitchens</a><a class="btn" href="#photos-porches-and-verandas">Porches</a><a class="btn" href="#portfolio">All Homes</a></p></div>`;
       return;
     }
-    main.innerHTML = `<div class="wrap wide filepage"><h1>${shared ? 'A Design File' : 'My Design File'}</h1>${shared ? `<p class="lead">${plural(n, 'photo')} someone saved from this site.</p><p><button class="btn" id="take">Add These to My Design File</button></p>` : quote}<div class="${shared ? '' : 'filecols'}"><div class="photos">${ids.map((k) => tile(PK.get(k))).join('')}</div>${shared ? '' : `<aside><h2>Send It to the Firm</h2><label for="note">What do you love about these?</label><textarea id="note" rows="5" placeholder="The curve of this staircase, the light in this kitchen">${esc(note)}</textarea><a class="btn" id="send">Email My Design File</a><button class="btn line" id="copy">Copy a Link to It</button><p class="fine" aria-live="polite">This opens an email to the firm in your own mail program. Nothing goes out until you press send there.</p></aside>`}</div></div>`;
+    main.innerHTML = `<div class="wrap wide filepage"><h1>${shared ? 'A Personal Design File' : 'Personal Design File'}</h1>${shared ? `<p class="lead">${plural(n, 'photo')} someone saved from this site.</p><p><button class="btn" id="take">Add These to My Personal Design File</button></p>` : quote}<div class="${shared ? '' : 'filecols'}"><div class="photos">${ids.map((k) => tile(PK.get(k))).join('')}</div>${shared ? '' : `<aside><h2>Send It to the Firm</h2><label for="note">What do you love about these?</label><textarea id="note" rows="5" placeholder="The curve of this staircase, the light in this kitchen">${esc(note)}</textarea><a class="btn" id="send">Email My Personal Design File</a><button class="btn line" id="copy">Copy a Link to It</button><p class="fine" aria-live="polite">This opens an email to the firm in your own mail program. Nothing goes out until you press send there.</p></aside>`}</div></div>`;
     marks();
     if (shared) {
       $('#take').onclick = () => {
@@ -716,7 +744,7 @@ ${
       if (n > 20) L.push(`- and ${n - 20} more`);
       $('#send').href =
         `mailto:${CONTACT.email}?subject=` +
-        encodeURIComponent('My Design File') +
+        encodeURIComponent('My Personal Design File') +
         '&body=' +
         encodeURIComponent(
           `Hello,\n\nThese are the photos I saved from your website:\n\n${L.join('\n')}\n${note.trim() ? `\nWhat I love about them:\n${note.trim()}\n` : ''}\nSee them all together:\n${link}\n`,
