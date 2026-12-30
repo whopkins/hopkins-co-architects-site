@@ -386,6 +386,8 @@ def main():
     for i, x in enumerate(front["big_photos"]):
         if x.get("photo") and x["photo"] not in [p["file"] for p in homes[x["home"]]["photos"]]:
             problems.append(f"content/front-page.yml: {x['home']} has no photo {x['photo']}.")
+        if not isinstance(x.get("position", 50), (int, float)) or not 0 <= x.get("position", 50) <= 100:
+            problems.append(f"content/front-page.yml: the position for {x['home']} should be a number from 0 to 100.")
     for x in planning["steps"]:
         there = [p["file"] for p in homes[x["home"]]["photos"]] + ["drawing.webp"] * bool(homes[x["home"]].get("drawing"))
         if x["photo"] not in there:

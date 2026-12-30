@@ -1,19 +1,26 @@
 # What the front page shows.
 # 
-# big_photos    the large photos that take turns at the top
+# big_photos    the large photos that take turns at the top. Wide photos of a whole house work best.
+#               position says which part stays in view when a window is wide: 0 is the top of the photo,
+#               100 the bottom. Leave it out for the middle.
 # drawing       the home whose drawing is compared with the finished house
 # look_closer   the pictures that open every photo with that label
 big_photos:
 - home: french-manor-house
   photo: 01.webp
+  position: 44
 - home: neoclassical-plantation
   photo: 03.webp
+  position: 59
 - home: contemporary-french-style-home
   photo: 01.webp
-- home: southern-lakefront-home
-  photo: 03.webp
+  position: 42
+- home: gulf-coast-vacation-home
+  photo: 01.webp
+  position: 63
 - home: riverfront-italian-villa
   photo: 01.webp
+  position: 50
 drawing: neoclassical-plantation
 look_closer:
 - label: Staircases
