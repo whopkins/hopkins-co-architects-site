@@ -1402,6 +1402,17 @@ footer {
     400 19px Cardo,
     serif;
 }
+.foot .soc {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+}
+.soc svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--deep);
+}
 .demo {
   margin-top: 26px;
   font-size: 14px;
